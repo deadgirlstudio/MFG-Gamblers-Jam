@@ -16,5 +16,5 @@ func wait(seconds: float):
 func save(variables: Array):
 	var file = FileAccess.open("user://SaveGame.json", FileAccess.WRITE)
 	for i in variables:
-		file.store_string(str())
+		file.store_string(str(variables.get(i)))
 		

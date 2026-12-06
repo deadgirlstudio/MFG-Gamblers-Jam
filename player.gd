@@ -7,19 +7,38 @@ const JUMP_VELOCITY = -400.0
 
 var last_direction: float
 
-var player_states = {"moving": 1, "dashing": 2, "parrying": 3, "walljumping": 4, }
+#todo: add all states and asssign numbers
+var player_states = {
+"moving": 1, 
+"dashing": 2, 
+"parry time": 3, 
+"walljumping": 4, 
+"attacking": 5, 
+"idle": 6, 
+"jumping": 7, 
+"falling": 8, 
+"interaction": 9,
+"recovery": 10,
+"running": 11
+}
 var current_player_state: String
 var player_save_data = {}
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
+	
 	if not is_on_floor():
-		velocity += get_gravity() * delta#
+		velocity += get_gravity() * delta
+		if velocity.y < 0:
+			change_state(7)
+		elif velocity.y > 0:
+			change_state(8)
 		
-			
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		
+	
 		
 		
 	# Get the input direction and handle the movement/deceleration.
@@ -30,10 +49,33 @@ func _physics_process(delta: float) -> void:
 		
 	if direction:
 		velocity.x = direction * SPEED
+		change_state(1)
+		trigger_animation()
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		change_state(6)
+		trigger_animation()
 	
 	if Input.is_action_just_pressed("dash"):
 		velocity.x += DASH_SPEED
 		
 	move_and_slide()
+	
+func change_state(state_key: int):
+	var state = player_states.find_key(state_key)
+	current_player_state = state
+	print("changed state to: " + str(current_player_state))
+	
+func player_state_changed():
+	pass
+
+func trigger_animation():
+	#animation
+	match current_player_state:
+		1:
+			pass
+		2:
+			pass
+		3:
+			pass
