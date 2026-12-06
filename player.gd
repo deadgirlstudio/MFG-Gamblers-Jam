@@ -5,11 +5,10 @@ const SPEED = 300.0
 const DASH_SPEED := 2000.0
 const JUMP_VELOCITY = -400.0
 
-var dash_velocity := 0.0
-var tween: Tween
-var last_direction := Vector2.RIGHT
+var last_direction: float
 
-var player_states = {"moving": 1, "dashing": 2, }
+var player_states = {"moving": 1, "dashing": 2, "parrying": 3, "walljumping": 4, }
+var current_player_state: String
 var player_save_data = {}
 
 func _physics_process(delta: float) -> void:
@@ -26,7 +25,8 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
-	print(direction)
+	if direction != 0.0:
+		last_direction = direction
 		
 	if direction:
 		velocity.x = direction * SPEED
