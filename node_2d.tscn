@@ -85,3 +85,9 @@ shape = SubResource("CapsuleShape2D_q6vxt")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Player" unique_id=1432377953]
 scale = Vector2(48.000004, 40)
 mesh = SubResource("CapsuleMesh_q6vxt")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1005273338]
+position = Vector2(-1, 0)
+position_smoothing_enabled = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]

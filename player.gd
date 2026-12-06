@@ -2,11 +2,12 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-const DASH_SPEED := 500.0
+const DASH_SPEED := 2000.0
 const JUMP_VELOCITY = -400.0
 
 var dash_velocity := 0.0
 var tween: Tween
+var last_direction := Vector2.RIGHT
 
 var player_states = {"moving": 1, "dashing": 2, }
 var player_save_data = {}
@@ -25,13 +26,14 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
-	
+	print(direction)
+		
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
 	
+	if Input.is_action_just_pressed("dash"):
+		velocity.x += DASH_SPEED
 		
-	
 	move_and_slide()
