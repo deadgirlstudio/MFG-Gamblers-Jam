@@ -53,8 +53,6 @@ height = 80.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_q6vxt"]
 radius = 0.4
 
-[sub_resource type="AnimationRootNode" id="AnimationRootNode_fjx07"]
-
 [sub_resource type="Animation" id="Animation_0e48y"]
 resource_name = "placeholder"
 
@@ -100,12 +98,7 @@ mesh = SubResource("CapsuleMesh_q6vxt")
 position = Vector2(-1, 0)
 position_smoothing_enabled = true
 
-[node name="AnimationTree" type="AnimationTree" parent="Player" unique_id=394311093]
-root_node = NodePath(".")
-tree_root = SubResource("AnimationRootNode_fjx07")
-anim_player = NodePath("AnimationPlayer")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/AnimationTree" unique_id=754231715]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=754231715]
 libraries/ = SubResource("AnimationLibrary_epypp")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]

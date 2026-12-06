@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var anim_player = $AnimationPlayer
 
 const SPEED = 300.0
 const DASH_SPEED := 2000.0
@@ -23,6 +24,7 @@ var player_states = {
 }
 var current_player_state: String
 var player_save_data = {}
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -71,11 +73,5 @@ func player_state_changed():
 	pass
 
 func trigger_animation():
-	#animation
-	match current_player_state:
-		1:
-			pass
-		2:
-			pass
-		3:
-			pass
+	var anim_name = str(current_player_state)
+	anim_player.play(anim_name)
