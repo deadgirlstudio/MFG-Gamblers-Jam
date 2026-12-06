@@ -18,3 +18,18 @@ func save(variables: Array):
 	for i in variables:
 		file.store_string(str(variables.get(i)))
 		
+func play_sound(sound_path: String, pitch: float):
+	var wav_stream = AudioStreamWAV.new()
+	wav_stream.load_from_file(sound_path)
+	
+	var audio_player = AudioStreamPlayer.new()
+	audio_player.stream = wav_stream
+	audio_player.pitch_scale = pitch
+	audio_player.play()
+	
+	
+	
+	
+	
+	
+	

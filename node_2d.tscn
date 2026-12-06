@@ -104,3 +104,5 @@ libraries/ = SubResource("AnimationLibrary_epypp")
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2071457720]
+
+[node name="SoundHandler" type="Node2D" parent="." unique_id=233120845]
