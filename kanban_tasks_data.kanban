@@ -10,7 +10,15 @@
 		{
 			"uuid": "eb4a71e4-4d2c-425d-9853-0b54b17f48af",
 			"title": "Todo",
-			"tasks": []
+			"tasks": [
+				"e9882169-2c65-47d2-b7b0-7d96b3640a27",
+				"4322e67c-47d4-40e8-85b4-84b7ef0d57f8",
+				"81baefc2-b47d-4c2d-8a97-e9b0ad77df47",
+				"7223a8dc-0479-4013-9b41-af24c411e687",
+				"e79b9628-8064-4556-a609-12c8c7bf4634",
+				"1fe8e642-6ecc-4e91-b7e3-d656e8493bbf",
+				"25cd2224-89af-44af-9ce0-aee0e7860e2e"
+			]
 		},
 		{
 			"uuid": "ad63d751-f93b-4c3c-b609-34593944f554",
@@ -23,7 +31,57 @@
 			"tasks": []
 		}
 	],
-	"tasks": [],
+	"tasks": [
+		{
+			"uuid": "e9882169-2c65-47d2-b7b0-7d96b3640a27",
+			"title": "finish state machine",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "4322e67c-47d4-40e8-85b4-84b7ef0d57f8",
+			"title": "make state mchine do things",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "81baefc2-b47d-4c2d-8a97-e9b0ad77df47",
+			"title": "finish player controller",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "7223a8dc-0479-4013-9b41-af24c411e687",
+			"title": "make level in tile sheet",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "e79b9628-8064-4556-a609-12c8c7bf4634",
+			"title": "animate player",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "1fe8e642-6ecc-4e91-b7e3-d656e8493bbf",
+			"title": "set up tiles",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "25cd2224-89af-44af-9ce0-aee0e7860e2e",
+			"title": "add voicelines",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		}
+	],
 	"layout": {
 		"columns": [
 			[

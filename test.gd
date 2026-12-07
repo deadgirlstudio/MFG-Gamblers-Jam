@@ -6,7 +6,7 @@ func _ready() -> void:
 	pass
 	#GlobalFunctions.save({"test": 1})
 #this does nothing :3
-
+#fairs
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

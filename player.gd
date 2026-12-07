@@ -52,12 +52,10 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		change_state(1)
-		trigger_animation()
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		change_state(6)
-		trigger_animation()
 	
 	if Input.is_action_just_pressed("dash"):
 		velocity.x += DASH_SPEED
@@ -68,10 +66,17 @@ func change_state(state_key: int):
 	var state = player_states.find_key(state_key)
 	current_player_state = state
 	print("changed state to: " + str(current_player_state))
+	trigger_animation()
 	
 func player_state_changed():
 	pass
 
 func trigger_animation():
+
 	var anim_name = str(current_player_state)
-	anim_player.play(anim_name)
+	if !anim_player.has_animation(anim_name):
+		#push_warning("animation " + str(anim_name) + " hasnt been added yet.")
+		pass
+	else:
+		anim_player.play(anim_name)
+		

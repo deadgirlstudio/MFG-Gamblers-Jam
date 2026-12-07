@@ -2,6 +2,38 @@
 
 [ext_resource type="Script" uid="uid://co22ipkiqkjv7" path="res://test.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://b7hxr74rtdxc7" path="res://player.gd" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://df565m2nxyx2r" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-00.png" id="3_ornx7"]
+[ext_resource type="Texture2D" uid="uid://ce4wdry82qupv" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-01.png" id="4_cnnru"]
+[ext_resource type="Texture2D" uid="uid://cf14u7ykmxow7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-02.png" id="5_540hr"]
+[ext_resource type="Texture2D" uid="uid://26rmtc23mpi8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-00.png" id="6_6ip5v"]
+[ext_resource type="Texture2D" uid="uid://d351wjxaipxpf" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-01.png" id="7_q5dlx"]
+[ext_resource type="Texture2D" uid="uid://byxiqp4grx1uy" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-02.png" id="8_c4wnb"]
+[ext_resource type="Texture2D" uid="uid://uun1bc3rknr8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-03.png" id="9_7plk7"]
+[ext_resource type="Texture2D" uid="uid://cabxgxmmqk8wq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-04.png" id="10_fbwgr"]
+[ext_resource type="Texture2D" uid="uid://bgopipyw6gpd8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-00.png" id="11_7mj2a"]
+[ext_resource type="Texture2D" uid="uid://puji4d4rwx3m" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-01.png" id="12_fshgd"]
+[ext_resource type="Texture2D" uid="uid://db7i7hg5fymdg" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-02.png" id="13_lbrxf"]
+[ext_resource type="Texture2D" uid="uid://dey602mbhkdp5" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-03.png" id="14_xjt7e"]
+[ext_resource type="Texture2D" uid="uid://dv6gjyvbrm6k7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-00.png" id="15_0xo8l"]
+[ext_resource type="Texture2D" uid="uid://b6g5er8akpopl" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-01.png" id="16_xfyss"]
+[ext_resource type="Texture2D" uid="uid://d10os626mav2f" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-00.png" id="17_3ngjr"]
+[ext_resource type="Texture2D" uid="uid://brmujfq4duqnh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-01.png" id="18_qilgh"]
+[ext_resource type="Texture2D" uid="uid://djxq8ld7ruumb" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-00.png" id="19_4qosj"]
+[ext_resource type="Texture2D" uid="uid://ftatewl5lvcr" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-01.png" id="20_cjlbh"]
+[ext_resource type="Texture2D" uid="uid://b4iyvrw27a0gm" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-02.png" id="21_kfelt"]
+[ext_resource type="Texture2D" uid="uid://crlsk7nibhisj" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-03.png" id="22_ytlpd"]
+[ext_resource type="Texture2D" uid="uid://742lkx6y8c7u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-00.png" id="23_2v765"]
+[ext_resource type="Texture2D" uid="uid://b1fwqs3lm2v31" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-01.png" id="24_b8fb0"]
+[ext_resource type="Texture2D" uid="uid://blne7c8ax5obt" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-02.png" id="25_ma08v"]
+[ext_resource type="Texture2D" uid="uid://bg3wlseow38fq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-03.png" id="26_s32dh"]
+[ext_resource type="Texture2D" uid="uid://dnlgkk5p8613d" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-00.png" id="27_037st"]
+[ext_resource type="Texture2D" uid="uid://hhia7uhhq4vx" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-01.png" id="28_6orn5"]
+[ext_resource type="Texture2D" uid="uid://dk0apr65uqhqo" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-rdy-00.png" id="29_whnp6"]
+[ext_resource type="Texture2D" uid="uid://ye4wlcw3qq07" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack-3-end-00.png" id="30_22e24"]
+[ext_resource type="Texture2D" uid="uid://pfxvi62x5ywh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-02.png" id="31_m7xe6"]
+[ext_resource type="Texture2D" uid="uid://c5qhlbwvtqy6u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-03.png" id="32_wqmsq"]
+[ext_resource type="Texture2D" uid="uid://bauuplycwwxpu" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-04.png" id="33_fkgk1"]
+[ext_resource type="Texture2D" uid="uid://c8ctfmndevvmd" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-05.png" id="34_qgxp6"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
 length = 0.001
@@ -46,12 +78,8 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6vxt"]
 size = Vector2(1154, 20)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6vxt"]
-radius = 18.75
-height = 80.0
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_q6vxt"]
-radius = 0.4
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(27, 53)
 
 [sub_resource type="Animation" id="Animation_0e48y"]
 resource_name = "placeholder"
@@ -60,6 +88,166 @@ resource_name = "placeholder"
 _data = {
 &"placeholder": SubResource("Animation_0e48y")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_epypp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kefrt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ornx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cnnru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_540hr")
+}],
+"loop": 0,
+"name": &"air up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("6_6ip5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_q5dlx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_c4wnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7plk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_fbwgr")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_7mj2a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fshgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_lbrxf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xjt7e")
+}],
+"loop": 1,
+"name": &"attack air",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("15_0xo8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xfyss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xfyss")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_3ngjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_qilgh")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_4qosj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_cjlbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_kfelt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ytlpd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_2v765")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_b8fb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ma08v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_s32dh")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("27_037st")
+}, {
+"duration": 0.5,
+"texture": ExtResource("28_6orn5")
+}, {
+"duration": 0.7,
+"texture": ExtResource("29_whnp6")
+}, {
+"duration": 1.4,
+"texture": ExtResource("30_22e24")
+}],
+"loop": 0,
+"name": &"pogo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_0xo8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xfyss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_m7xe6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_wqmsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_fkgk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_qgxp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xfyss")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
 
 [node name="Node2D" type="Node2D" unique_id=152480747]
 script = ExtResource("1_0e48y")
@@ -88,11 +276,8 @@ position = Vector2(577, 328)
 script = ExtResource("2_0e48y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=844241576]
-shape = SubResource("CapsuleShape2D_q6vxt")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Player" unique_id=1432377953]
-scale = Vector2(48.000004, 40)
-mesh = SubResource("CapsuleMesh_q6vxt")
+position = Vector2(1.5, 11.5)
+shape = SubResource("RectangleShape2D_0e48y")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1005273338]
 position = Vector2(-1, 0)
@@ -101,8 +286,24 @@ position_smoothing_enabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=754231715]
 libraries/ = SubResource("AnimationLibrary_epypp")
 
+[node name="LitAnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1251989886]
+material = SubResource("ShaderMaterial_epypp")
+position = Vector2(4.000029, 3.0000043)
+scale = Vector2(1.7218672, 2.0144346)
+sprite_frames = SubResource("SpriteFrames_kefrt")
+animation = &"attack air"
+autoplay = "idle"
+frame_progress = 0.61089987
+metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
+
+[node name="parry timer" type="Timer" parent="Player" unique_id=1773243609]
+
+[node name="overclock timer" type="Timer" parent="Player" unique_id=802624062]
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2071457720]
+[node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
+material = SubResource("ShaderMaterial_q6r6c")
+metadata/_custom_type_script = "uid://cekuun21ika3v"
 
 [node name="SoundHandler" type="Node2D" parent="." unique_id=233120845]
