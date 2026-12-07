@@ -1,12 +1,15 @@
 extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
+@onready var dash_timer = $DashTimer
 
 const SPEED = 300.0
 const DASH_SPEED := 2000.0
 const JUMP_VELOCITY = -400.0
 
 var last_direction: float
+var gravity_enabled: bool = true
+
 
 #todo: add all states and asssign numbers
 var player_states = {
@@ -29,7 +32,7 @@ var player_save_data = {}
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	
-	if not is_on_floor():
+	if not is_on_floor() and gravity_enabled:
 		velocity += get_gravity() * delta
 		if velocity.y < 0:
 			pass
@@ -60,9 +63,16 @@ func _physics_process(delta: float) -> void:
 		#change_state(6)
 	
 	if Input.is_action_just_pressed("dash"):
-		velocity.x += DASH_SPEED
+		dash_timer.start()
+		velocity.x += direction * DASH_SPEED
+		if !is_on_floor():
+			gravity_enabled = false
+			velocity.y = 0
 		
 	move_and_slide()
+	
+func _on_dash_timer_timeout() -> void:
+	gravity_enabled = true	
 	
 #func change_state(state_key: int):
 	#var state = player_states.find_key(state_key)

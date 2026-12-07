@@ -326,6 +326,10 @@ metadata/_custom_type_script = "uid://ds6nxd3ocy6by"
 script = ExtResource("39_c4wnb")
 metadata/_custom_type_script = "uid://bkb37bf802iig"
 
+[node name="DashTimer" type="Timer" parent="Player" unique_id=587516891]
+wait_time = 0.2
+one_shot = true
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
 
 [node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
@@ -333,3 +337,5 @@ material = SubResource("ShaderMaterial_q6r6c")
 metadata/_custom_type_script = "uid://cekuun21ika3v"
 
 [node name="SoundHandler" type="Node2D" parent="." unique_id=233120845]
+
+[connection signal="timeout" from="Player/DashTimer" to="Player" method="_on_dash_timer_timeout"]

@@ -32,6 +32,6 @@ func change_state(new_state_name: String):
 		current_state.exit()
 		
 	current_state = states.get(new_state_name.to_lower())
-	
+		
 	if current_state:
 		current_state.enter()
