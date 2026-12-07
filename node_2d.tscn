@@ -34,6 +34,11 @@
 [ext_resource type="Texture2D" uid="uid://c5qhlbwvtqy6u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-03.png" id="32_wqmsq"]
 [ext_resource type="Texture2D" uid="uid://bauuplycwwxpu" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-04.png" id="33_fkgk1"]
 [ext_resource type="Texture2D" uid="uid://c8ctfmndevvmd" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-05.png" id="34_qgxp6"]
+[ext_resource type="Script" uid="uid://bvu4t2pr8ug88" path="res://scrips/state_machine.gd" id="35_q5dlx"]
+[ext_resource type="Script" uid="uid://dgfk4qas6ac6g" path="res://scrips/dashing_state.gd" id="36_c4wnb"]
+[ext_resource type="Script" uid="uid://ds6cwdis0jh82" path="res://scrips/idle_state.gd" id="37_7plk7"]
+[ext_resource type="Script" uid="uid://ds6nxd3ocy6by" path="res://scrips/jumping_state.gd" id="38_fbwgr"]
+[ext_resource type="Script" uid="uid://bkb37bf802iig" path="res://scrips/falling_scene.gd" id="39_c4wnb"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
 length = 0.001
@@ -299,6 +304,27 @@ metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 [node name="parry timer" type="Timer" parent="Player" unique_id=1773243609]
 
 [node name="overclock timer" type="Timer" parent="Player" unique_id=802624062]
+
+[node name="StateMachine" type="Node" parent="Player" unique_id=2078702574 node_paths=PackedStringArray("init_state")]
+script = ExtResource("35_q5dlx")
+init_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://bvu4t2pr8ug88"
+
+[node name="DashingState" type="Node" parent="Player/StateMachine" unique_id=1948269453]
+script = ExtResource("36_c4wnb")
+metadata/_custom_type_script = "uid://dgfk4qas6ac6g"
+
+[node name="IdleState" type="Node" parent="Player/StateMachine" unique_id=321256445]
+script = ExtResource("37_7plk7")
+metadata/_custom_type_script = "uid://ds6cwdis0jh82"
+
+[node name="JumpingState" type="Node" parent="Player/StateMachine" unique_id=1250215277]
+script = ExtResource("38_fbwgr")
+metadata/_custom_type_script = "uid://ds6nxd3ocy6by"
+
+[node name="FallingState" type="Node" parent="Player/StateMachine" unique_id=342267039]
+script = ExtResource("39_c4wnb")
+metadata/_custom_type_script = "uid://bkb37bf802iig"
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
 
