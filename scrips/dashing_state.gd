@@ -1,6 +1,7 @@
 extends State
 
 class_name DashingState
+@onready var dash_timer = $DashTimer
 
 func enter():
 	print("entered dashing state")
