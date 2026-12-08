@@ -211,6 +211,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1140276584 node_paths=PackedStringArray("dash_timer", "dash_cooldown")]
+collision_layer = 2
 script = ExtResource("1_b88wv")
 dash_timer = NodePath("DashTimer")
 dash_cooldown = NodePath("DashCooldown")
@@ -284,6 +285,7 @@ wait_time = 0.5
 wait_time = 0.3
 one_shot = true
 
+[connection signal="area_entered" from="PlayerHitbox" to="." method="_on_player_hitbox_area_entered"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/JumpingState" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/MovingState" method="_on_lit_animated_sprite_2d_animation_finished"]

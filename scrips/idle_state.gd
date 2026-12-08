@@ -6,7 +6,7 @@ class_name IdleState
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $"../../LitAnimatedSprite2D"
 
 func enter():
-	print("entered idle state")
+	#print("entered idle state")
 	lit_animated_sprite_2d.play("idle")
 		
 	

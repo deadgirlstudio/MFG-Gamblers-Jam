@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dydy08duw2lhf" path="res://player.tscn" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://bnov3pvfxeyn2" path="res://enemy.gd" id="3_0hol4"]
 [ext_resource type="Texture2D" uid="uid://dehoptb48rdqp" path="res://assets/test assets/Enemies/ezgif-614ee329351f21be.png" id="3_epypp"]
+[ext_resource type="Script" uid="uid://dy83ht05qa7aa" path="res://ui.gd" id="5_q6r6c"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
 length = 0.001
@@ -701,9 +702,7 @@ position = Vector2(574, 731)
 shape = SubResource("RectangleShape2D_q6vxt")
 
 [node name="Player" parent="." unique_id=1140276584 instance=ExtResource("2_0e48y")]
-position = Vector2(577, 328)
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
+position = Vector2(576, 328)
 
 [node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
 material = SubResource("ShaderMaterial_q6r6c")
@@ -717,14 +716,18 @@ script = ExtResource("3_0hol4")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Enemy" unique_id=529776074]
 position = Vector2(0, -15.51001)
-collision_layer = 2
+collision_layer = 0
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Enemy/CharacterBody2D" unique_id=880834785]
 position = Vector2(0, -7.199981)
 scale = Vector2(1.3, 1.5999981)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/CharacterBody2D" unique_id=1283543330]
-position = Vector2(0, -20.37)
+[node name="EnemyHitbox" type="Area2D" parent="Enemy/CharacterBody2D" unique_id=681570700]
+metadata/hitbox_type = "harmful"
+metadata/damage = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/CharacterBody2D/EnemyHitbox" unique_id=1283543330]
+position = Vector2(0, -20.369995)
 shape = SubResource("RectangleShape2D_ddo7v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy/CharacterBody2D" unique_id=391952986]
@@ -746,6 +749,29 @@ position = Vector2(0, -7.059967)
 [node name="GroundCheckerCollision" type="CollisionShape2D" parent="Enemy/CharacterBody2D/GroundCheckerAreaR" unique_id=678065830]
 position = Vector2(5, 11.070007)
 shape = SubResource("RectangleShape2D_fjx07")
+
+[node name="Ui" type="Control" parent="." unique_id=2077297339]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_q6r6c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Ui" unique_id=2091378234]
+
+[node name="PlayerUi" type="Control" parent="Ui/CanvasLayer" unique_id=679457907]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar" type="ProgressBar" parent="Ui/CanvasLayer/PlayerUi" unique_id=616191509]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 264.0
+offset_bottom = 35.0
+value = 100.0
 
 [connection signal="area_exited" from="Enemy/CharacterBody2D/GroundCheckerAreaL" to="Enemy" method="_on_ground_checker_area_area_exited"]
 [connection signal="area_exited" from="Enemy/CharacterBody2D/GroundCheckerAreaL" to="Enemy" method="_on_ground_checker_area_l_area_exited"]

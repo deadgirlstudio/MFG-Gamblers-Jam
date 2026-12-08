@@ -22,7 +22,6 @@ func _ready() -> void:
 		change_state(init_state.name.to_lower())
 	
 func _process(delta: float) -> void:
-	print(player.velocity.x)
 	if current_state:
 		current_state.update()
 		

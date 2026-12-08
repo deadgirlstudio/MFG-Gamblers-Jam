@@ -39,7 +39,10 @@ var player_save_data = {}
 
 func _ready() -> void:
 	dash_timer.wait_time = DASH_DURATION
+	
+	
 
+	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	
@@ -105,3 +108,20 @@ func _on_dash_timer_timeout() -> void:
 
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
+	
+func take_damage(damage: int):
+	health -= damage
+	print("taken damage, health: " + str(health))
+	
+	if health == 0 or health < 0:
+		die()
+		
+func die():
+	pass
+
+
+func _on_player_hitbox_area_entered(area: Area2D) -> void:
+	if area.get_meta("hitbox_type") == "harmful":
+		print("ya")
+		take_damage(area.get_meta("damage"))
+		
