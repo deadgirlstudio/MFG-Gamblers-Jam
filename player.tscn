@@ -210,6 +210,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_q6vxt"]
+font_size = 8
+
 [node name="Player" type="CharacterBody2D" unique_id=1140276584 node_paths=PackedStringArray("dash_timer", "dash_cooldown")]
 collision_layer = 2
 script = ExtResource("1_b88wv")
@@ -285,10 +288,43 @@ wait_time = 0.5
 wait_time = 0.3
 one_shot = true
 
+[node name="ProximityUi" type="Control" parent="." unique_id=1546274123]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ProximityPromptPanel" type="Panel" parent="ProximityUi" unique_id=270807048]
+visible = false
+layout_mode = 0
+offset_left = -28.0
+offset_top = -48.0
+offset_right = 32.0
+offset_bottom = -24.0
+
+[node name="Label" type="Label" parent="ProximityUi/ProximityPromptPanel" unique_id=926615459]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 60.0
+offset_bottom = 23.0
+text = "DESC"
+label_settings = SubResource("LabelSettings_q6vxt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key" type="Label" parent="ProximityUi/ProximityPromptPanel" unique_id=1131173600]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 23.0
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="area_entered" from="PlayerHitbox" to="." method="_on_player_hitbox_area_entered"]
+[connection signal="area_exited" from="PlayerHitbox" to="." method="_on_player_hitbox_area_exited"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine" method="_on_lit_animated_sprite_2d_animation_finished"]
-[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/JumpingState" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/MovingState" method="_on_lit_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/JumpingState" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="DashTimer" to="StateMachine/DashingState" method="_on_dash_timer_timeout"]

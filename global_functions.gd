@@ -13,10 +13,25 @@ func _process(delta: float) -> void:
 func wait(seconds: float):
 	await get_tree().create_timer(seconds).timeout
 
-func save(variables: Array):
+func save_specific(variables: Array):
 	var file = FileAccess.open("user://SaveGame.json", FileAccess.WRITE)
 	for i in variables:
 		file.store_string(str(variables.get(i)))
+		
+func save_all(l_checkpoint: Node):
+	var checkpoint_position = l_checkpoint.global_position
+	var save_file = FileAccess.open("user://SaveGame.json", FileAccess.WRITE)
+	var save_nodes = get_tree().get_nodes_in_group("save")
+	
+	var save_variables = {}
+	save_variables.set("latest_checkpoint", checkpoint_position)
+		
+	var json_string = JSON.stringify(save_variables)
+	save_file.store_line(json_string)
+	
+func load_all():
+	pass
+		
 		
 func play_sound(sound_path: String, pitch: float):
 	var wav_stream = AudioStreamWAV.new()

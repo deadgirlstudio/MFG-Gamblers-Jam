@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $LitAnimatedSprite2D
 @export var dash_timer: Node
 @export var dash_cooldown: Timer
+@onready var proximity_prompt_panel: Panel = $ProximityUi/ProximityPromptPanel
+@onready var label: Label = $ProximityUi/ProximityPromptPanel/Label
 
 
 var DASH_DURATION = 0.1
@@ -13,12 +15,15 @@ var WALLJUMP_PUSHBACK = 400.0
 var JUMP_VELOCITY = -400.0
 var health: int = 100
 var ignore_input: bool = false
+var current_interaction_type 
 
 var is_dashing = false
 
 var last_direction: float
 var gravity_enabled: bool = true
 var can_dash: bool = true
+var is_in_area: bool = false
+var latest_checkpoint
 
 #todo: add all states and asssign numbers
 var player_states = {
@@ -35,13 +40,11 @@ var player_states = {
 "running": 11
 }
 var current_player_state: String
-var player_save_data = {}
+
 
 func _ready() -> void:
 	dash_timer.wait_time = DASH_DURATION
 	
-	
-
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -118,10 +121,44 @@ func take_damage(damage: int):
 		
 func die():
 	pass
-
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and is_in_area:
+		interact()
 
 func _on_player_hitbox_area_entered(area: Area2D) -> void:
 	if area.get_meta("hitbox_type") == "harmful":
-		print("ya")
 		take_damage(area.get_meta("damage"))
 		
+	elif area.get_meta("hitbox_type") == "interaction":
+		is_in_area = true
+		var node = area.get_parent()
+		var prompt_description = str(node.get_meta("proximity_prompt_description"))
+		var interaction_type = node.get_meta("interaction_type")
+		current_interaction_type = interaction_type
+		show_proximity_prompt(prompt_description)
+		
+		if interaction_type == "save":
+			latest_checkpoint = node
+
+func _on_player_hitbox_area_exited(area: Area2D) -> void:
+	hide_proximity_prompt()
+	is_in_area = false
+
+
+		
+func interact():
+	match current_interaction_type:
+		"save":
+			GlobalFunctions.save_all(latest_checkpoint)
+			
+	print("interacted")
+	
+		
+func show_proximity_prompt(text: String):
+	proximity_prompt_panel.visible = true
+	label.text = text
+	
+func hide_proximity_prompt():
+	proximity_prompt_panel.visible = false
+	
