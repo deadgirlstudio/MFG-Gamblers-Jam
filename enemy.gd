@@ -7,6 +7,7 @@ extends Node2D
 
 @export var starting_direction: String = "left"
 
+
 var current_direction_x: float
 var current_direction_y: float
 var turn_number: int = 0
@@ -15,7 +16,6 @@ var gc_l_enabled = true
 var wait_time = 1
 var turn_speed = 0.3
 var is_moving = true
-
 
 var SPEED: float = 200
 
@@ -48,15 +48,12 @@ func _process(delta: float) -> void:
 
 func _on_ground_checker_area_l_area_exited(area: Area2D) -> void:
 	if gc_l_enabled == true and starting_direction == "left":
-		print("area exited: " + str(area.name))
 		match area.name:
 			"GroundArea":
 				is_moving = false
-				print(turn_number)
 				if turn_number == 4:
 					turn_number = 0
 				turn_number += 1
-
 				var tween = get_tree().create_tween()
 				tween.tween_property(char_body, "rotation_degrees", char_body.rotation_degrees - 90.0, turn_speed)
 				tween.play()
@@ -78,7 +75,6 @@ func _on_ground_checker_area_l_area_exited(area: Area2D) -> void:
 						current_direction_y = 0
 				
 				gc_l_enabled = false
-				print("Turning left")
 				await GlobalFunctions.wait(wait_time)
 				gc_l_enabled = true
 	else:
@@ -86,12 +82,10 @@ func _on_ground_checker_area_l_area_exited(area: Area2D) -> void:
 
 func _on_ground_checker_area_r_area_exited(area: Area2D) -> void:
 	if gc_r_enabled == true and starting_direction == "right":
-		print("area exited: " + str(area.name))
 		match area.name:
 			"GroundArea":
 				is_moving = false
-				
-				print(turn_number)
+		
 				if turn_number == 4:
 					turn_number = 0
 				turn_number += 1
@@ -117,9 +111,7 @@ func _on_ground_checker_area_r_area_exited(area: Area2D) -> void:
 						current_direction_y = 0
 				
 				gc_r_enabled = false
-				print("Turning right")
 				await GlobalFunctions.wait(wait_time)
-				print("enable")
 				gc_r_enabled = true
 	else:
 		pass

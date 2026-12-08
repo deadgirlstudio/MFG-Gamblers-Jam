@@ -3,16 +3,12 @@ extends State
 class_name IdleState
 
 @onready var player = self.get_parent().get_parent()
+@onready var lit_animated_sprite_2d: AnimatedSprite2D = $"../../LitAnimatedSprite2D"
 
 func enter():
 	print("entered idle state")
-
-func _process(delta: float) -> void:
-	var player_velocity = player.velocity.y
-	if !player.is_on_floor():
-		if player_velocity > 0:
-			state_machine.change_state("fallingstate")
-			
+	lit_animated_sprite_2d.play("idle")
+		
 	
 func handle_input(event: InputEvent):
 	if Input.is_action_just_pressed("ui_accept"):
@@ -32,4 +28,7 @@ func handle_input(event: InputEvent):
 		
 	elif Input.is_action_just_pressed("interact"):
 		state_machine.change_state("interactingstate")
+	
+	elif Input.is_action_just_pressed("ui_accept") and player.is_on_wall_only():
+		state_machine.change_state("walljumpingstate")
 		

@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 GlobalFunctions="*uid://b7kexk4mspr86"
 DialogueManager="*uid://c3rodes2l3gxb"
 LitManager="*uid://brf2hvdtyyw3q"
+GlobalVariables="*uid://cs6uyjlpx8jf4"
 
 [display]
 

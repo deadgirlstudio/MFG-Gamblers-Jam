@@ -52,7 +52,7 @@ size = Vector2(580, 202)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddo7v"]
-size = Vector2(10, 17.75)
+size = Vector2(10, 44.4)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
 atlas = ExtResource("3_epypp")
@@ -681,6 +681,25 @@ shape = SubResource("RectangleShape2D_q6vxt")
 position = Vector2(574, 731)
 shape = SubResource("RectangleShape2D_q6vxt")
 
+[node name="Ground3" type="StaticBody2D" parent="." unique_id=1435142917]
+position = Vector2(-368, 16)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground3" unique_id=1597071079]
+position = Vector2(573.87933, 730.97766)
+rotation = -3.1415925
+scale = Vector2(1158.2761, 202.19635)
+mesh = SubResource("QuadMesh_5mpec")
+
+[node name="GroundCollisionShape" type="CollisionShape2D" parent="Ground3" unique_id=1457978596]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="GroundArea" type="Area2D" parent="Ground3" unique_id=255443610]
+
+[node name="GroundCollision" type="CollisionShape2D" parent="Ground3/GroundArea" unique_id=827402062]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
 [node name="Player" parent="." unique_id=1140276584 instance=ExtResource("2_0e48y")]
 position = Vector2(577, 328)
 
@@ -695,7 +714,6 @@ metadata/_custom_type_script = "uid://cekuun21ika3v"
 [node name="Enemy" type="Node2D" parent="." unique_id=1131078182]
 position = Vector2(760, 386.49)
 script = ExtResource("3_0hol4")
-starting_direction = "right"
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Enemy" unique_id=529776074]
 position = Vector2(0, -15.51001)
@@ -706,14 +724,14 @@ position = Vector2(0, -7.199981)
 scale = Vector2(1.3, 1.5999981)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/CharacterBody2D" unique_id=1283543330]
-position = Vector2(0, -6.9899597)
+position = Vector2(0, -20.37)
 shape = SubResource("RectangleShape2D_ddo7v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy/CharacterBody2D" unique_id=391952986]
 position = Vector2(0, -20.97998)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_ddo7v")
-frame_progress = 0.30785108
+frame_progress = 0.86630696
 
 [node name="GroundCheckerAreaL" type="Area2D" parent="Enemy/CharacterBody2D" unique_id=755874913]
 position = Vector2(0, -7.059967)

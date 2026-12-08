@@ -1,17 +1,24 @@
 extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
+@onready var lit_animated_sprite_2d: AnimatedSprite2D = $LitAnimatedSprite2D
 @export var dash_timer: Node
+@export var dash_cooldown: Timer
+
 
 var DASH_DURATION = 0.1
 var SPEED = 300.0
 var DASH_SPEED = 900.0
+var WALLJUMP_PUSHBACK = 400.0
 var JUMP_VELOCITY = -400.0
+var health: int = 100
+var ignore_input: bool = false
 
 var is_dashing = false
 
 var last_direction: float
 var gravity_enabled: bool = true
+var can_dash: bool = true
 
 #todo: add all states and asssign numbers
 var player_states = {
@@ -54,17 +61,23 @@ func _physics_process(delta: float) -> void:
 	if direction != 0.0:
 		last_direction = direction
 		
-	if direction:
+	if direction and !ignore_input:
 		velocity.x = direction * SPEED
+		if direction == -1:
+			lit_animated_sprite_2d.flip_h = true
+		elif direction == 1:
+			lit_animated_sprite_2d.flip_h = false
 		#change_state(1)
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		#change_state(6)
 	
-	if Input.is_action_just_pressed("dash") and not is_dashing:
+	if Input.is_action_just_pressed("dash") and not is_dashing and can_dash:
 		dash_timer.start()
+		dash_cooldown.start()
 		is_dashing = true
+		can_dash = false
 		if !is_on_floor():
 			gravity_enabled = false
 			velocity.y = 0
@@ -72,27 +85,23 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		velocity.x = direction * DASH_SPEED
 		
+	if Input.is_action_just_pressed("ui_accept") and is_on_wall_only():
+		print("walljumped")
+		if Input.is_action_pressed("ui_left"):
+			print("left")
+			velocity.y = JUMP_VELOCITY
+			velocity.x = WALLJUMP_PUSHBACK
+		
+		if Input.is_action_pressed("ui_right"):
+			velocity.y = JUMP_VELOCITY
+			velocity.x = -WALLJUMP_PUSHBACK
+
+		
 	move_and_slide()
 	
 func _on_dash_timer_timeout() -> void:
 	gravity_enabled = true
 	is_dashing = false
-	
-#func change_state(state_key: int):
-	#var state = player_states.find_key(state_key)
-	#current_player_state = state
-	#print("changed state to: " + str(current_player_state))
-	#trigger_animation()
-	
-#func player_state_changed():
-	#pass
 
-#func trigger_animation():
-#
-	#var anim_name = str(current_player_state)
-	#if !anim_player.has_animation(anim_name):
-		##push_warning("animation " + str(anim_name) + " hasnt been added yet.")
-		#pass
-	#else:
-		#anim_player.play(anim_name)
-		
+func _on_dash_cooldown_timeout() -> void:
+	can_dash = true

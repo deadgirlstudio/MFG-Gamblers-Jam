@@ -2,8 +2,13 @@ extends State
 
 class_name JumpingState
 
+@export var player: CharacterBody2D
+@onready var lit_animated_sprite_2d: AnimatedSprite2D = $"../../LitAnimatedSprite2D"
+
+
 func enter():
 	print("entered jumping state")
+	lit_animated_sprite_2d.play("jump")
 	
 func handle_input(event: InputEvent):
 	if Input.is_action_just_pressed("dash"):
@@ -15,6 +20,9 @@ func handle_input(event: InputEvent):
 	elif Input.is_action_just_pressed("parry"):
 		state_machine.change_state("parrytimestate")
 		
-	#walljumping
-
+	elif Input.is_action_just_pressed("ui_accept") and player.is_on_wall_only():
+		state_machine.change_state("walljumpingstate")
+	
+func _on_lit_animated_sprite_2d_animation_finished() -> void:
+	state_machine.change_state("movingstate")
 	
