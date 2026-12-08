@@ -2,9 +2,9 @@ extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
 
-var SPEED = 300.0
-var DASH_SPEED := 2000.0
-var JUMP_VELOCITY = -400.0
+const SPEED = 300.0
+const DASH_SPEED := 2000.0
+const JUMP_VELOCITY = -400.0
 
 var last_direction: float
 
