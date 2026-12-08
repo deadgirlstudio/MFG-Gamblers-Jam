@@ -6,11 +6,11 @@ func enter():
 	print("entered falling state")
 	
 func handle_input(event: InputEvent):
-	if Input.is_action_just_pressed("ui_accept" and is_on_floor()):
+	if Input.is_action_just_pressed("ui_accept" and player.is_on_floor()):
 		state_machine.change_state("jumpingstate")
 		
-	elif Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed("ui_right"):
-		state_machine.change_state("movingstate")
+	##elif Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed("ui_right"):
+		##state_machine.change_state("movingstate")
 		
 	elif Input.is_action_just_pressed("dash"):
 		state_machine.change_state("dashingstate")
