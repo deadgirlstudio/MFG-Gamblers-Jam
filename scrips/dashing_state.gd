@@ -2,7 +2,7 @@ extends State
 
 class_name DashingState
 
-@onready var dash_timer = $DashTimer
+@export var dash_timer: Node
 
 
 func enter():
