@@ -2,6 +2,8 @@ extends State
 
 class_name FallingState
 
+@onready var player = self.get_parent().get_parent()
+
 func enter():
 	print("entered falling state")
 	

@@ -1,14 +1,15 @@
 extends State
 
 class_name DashingState
+
 @onready var dash_timer = $DashTimer
+
 
 func enter():
 	print("entered dashing state")
 	
 func handle_input(event: InputEvent):
 	#add thingy to return to idle after timer runs out for the dash
-	
 	if Input.is_action_just_pressed("ui_accept"):
 		state_machine.change_state("jumpstate")
 		
@@ -24,3 +25,5 @@ func handle_input(event: InputEvent):
 	#walljumping
 
 	#falling
+func _on_dash_timer_timeout() -> void:
+	state_machine.change_state("")
