@@ -293,7 +293,7 @@ scale = Vector2(1.7218672, 2.0144346)
 sprite_frames = SubResource("SpriteFrames_kefrt")
 animation = &"attack air"
 autoplay = "idle"
-frame_progress = 0.61089987
+frame_progress = 0.76672786
 metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 
 [node name="parry timer" type="Timer" parent="Player" unique_id=1773243609]
