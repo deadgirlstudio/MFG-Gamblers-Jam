@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @onready var anim_player = $AnimationPlayer
-@onready var dash_timer = $DashTimer
+
 
 var SPEED = 300.0
 var DASH_SPEED := 2000.0
@@ -36,10 +36,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		if velocity.y < 0:
 			pass
-			#change_state(7)
+			change_state(7)
 		elif velocity.y > 0:
 			pass
-			#change_state(8)
+			change_state(8)
 		
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
@@ -56,32 +56,26 @@ func _physics_process(delta: float) -> void:
 		
 	if direction:
 		velocity.x = direction * SPEED
-		#change_state(1)
+		change_state(1)
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		#change_state(6)
+		change_state(6)
 	
 	if Input.is_action_just_pressed("dash"):
-		dash_timer.start()
-		velocity.x += direction * DASH_SPEED
-		if !is_on_floor():
-			gravity_enabled = false
-			velocity.y = 0
-		
+		change_state(2)
+	
 	move_and_slide()
 	
-func _on_dash_timer_timeout() -> void:
-	gravity_enabled = true	
+
+func change_state(state_key: int):
+	var state = player_states.find_key(state_key)
+	current_player_state = state
+	print("changed state to: " + str(current_player_state))
+	##trigger_animation()
 	
-#func change_state(state_key: int):
-	#var state = player_states.find_key(state_key)
-	#current_player_state = state
-	#print("changed state to: " + str(current_player_state))
-	#trigger_animation()
-	
-#func player_state_changed():
-	#pass
+func player_state_changed():
+	pass
 
 #func trigger_animation():
 #

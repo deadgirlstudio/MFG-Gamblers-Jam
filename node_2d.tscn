@@ -330,6 +330,8 @@ metadata/_custom_type_script = "uid://bkb37bf802iig"
 wait_time = 0.2
 one_shot = true
 
+[node name="Timer" type="Timer" parent="Player" unique_id=1645443608]
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=254979900]
 
 [node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
