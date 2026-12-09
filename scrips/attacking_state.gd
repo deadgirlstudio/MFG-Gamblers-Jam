@@ -2,24 +2,19 @@ extends State
 
 class_name AttackingState
 
+# TODO: once the attack has its animation, set locks_auto_transitions = true in _ready()
+# and switch back yourself when the attack is done (see dashing_state.gd for how).
+# Until then, the state machine switches back to idle/moving/falling on the next physics frame.
+
 func enter():
 	print("entered attacking state")
-	
+
 func handle_input(event: InputEvent):
-	if Input.is_action_just_pressed("ui_accept"):
+	if event.is_action_pressed("ui_accept"):
 		state_machine.change_state("jumpingstate")
-		
-	elif Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed("ui_right"):
+
+	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
 		state_machine.change_state("movingstate")
-		
-	elif Input.is_action_just_pressed("dash"):
-		state_machine.change_state("dashingstate")
-		
-	elif Input.is_action_just_pressed("attack"):
-		state_machine.change_state("attackingstate")
-		
-	elif Input.is_action_just_pressed("parry"):
-		state_machine.change_state("parrytimestate")
-		
-	elif Input.is_action_just_pressed("interact"):
-		state_machine.change_state("interactingstate")
+
+	else:
+		handle_common_input(event)

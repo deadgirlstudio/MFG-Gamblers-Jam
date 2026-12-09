@@ -3,13 +3,10 @@ extends Control
 @onready var player: CharacterBody2D = $"../Player"
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-func _process(delta: float) -> void:
-	update_health_bar()
-	
-func update_health_bar():
 	health_bar.value = player.health
+	# only update the bar when the health actually changes, instead of every frame
+	player.health_changed.connect(_on_player_health_changed)
+
+func _on_player_health_changed(new_health: int) -> void:
+	health_bar.value = new_health
