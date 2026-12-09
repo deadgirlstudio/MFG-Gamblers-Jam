@@ -40,6 +40,7 @@
 [ext_resource type="Script" uid="uid://ds6nxd3ocy6by" path="res://scrips/jumping_state.gd" id="37_m6nxt"]
 [ext_resource type="Script" uid="uid://bkb37bf802iig" path="res://scrips/falling_state.gd" id="38_ym00c"]
 [ext_resource type="Script" uid="uid://dyniry3h0lmtr" path="res://scrips/walljumping_state.gd" id="40_331ug"]
+[ext_resource type="Script" uid="uid://bwjrae6qn5j1y" path="res://scrips/attacking_state.gd" id="41_ny14h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(27, 53)
@@ -213,6 +214,9 @@ animations = [{
 [sub_resource type="LabelSettings" id="LabelSettings_q6vxt"]
 font_size = 8
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjx07"]
+size = Vector2(34, 56)
+
 [node name="Player" type="CharacterBody2D" unique_id=1140276584 node_paths=PackedStringArray("dash_timer", "dash_cooldown")]
 collision_layer = 2
 script = ExtResource("1_b88wv")
@@ -281,6 +285,10 @@ metadata/_custom_type_script = "uid://bkb37bf802iig"
 script = ExtResource("40_331ug")
 metadata/_custom_type_script = "uid://dyniry3h0lmtr"
 
+[node name="AttackingState" type="Node" parent="StateMachine" unique_id=948611866]
+script = ExtResource("41_ny14h")
+metadata/_custom_type_script = "uid://bwjrae6qn5j1y"
+
 [node name="DashCooldown" type="Timer" parent="." unique_id=2015190454]
 wait_time = 0.5
 
@@ -319,6 +327,14 @@ offset_bottom = 23.0
 text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FlipPivot" type="Node2D" parent="." unique_id=798208354]
+
+[node name="AttackHitbox" type="Area2D" parent="FlipPivot" unique_id=1882218296]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlipPivot/AttackHitbox" unique_id=1966651229]
+position = Vector2(32.64, 12)
+shape = SubResource("RectangleShape2D_fjx07")
 
 [connection signal="area_entered" from="PlayerHitbox" to="." method="_on_player_hitbox_area_entered"]
 [connection signal="area_exited" from="PlayerHitbox" to="." method="_on_player_hitbox_area_exited"]

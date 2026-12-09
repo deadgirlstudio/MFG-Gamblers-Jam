@@ -57,6 +57,14 @@ size = Vector2(64, 136)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fjx07"]
+radius = 15.347
+height = 58.642
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fjx07"]
+radius = 16.0
+height = 59.72
+
 [node name="Node2D" type="Node2D" unique_id=152480747]
 script = ExtResource("1_0e48y")
 
@@ -201,3 +209,17 @@ offset_bottom = 95.0
 [node name="Button" type="Button" parent="Ui/CanvasLayer/SaveUi/SavePanel/VBoxContainer" unique_id=1109704933]
 layout_mode = 2
 text = "Save nr1"
+
+[node name="Dummy" type="Node2D" parent="." unique_id=870754231]
+position = Vector2(0, 632)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Dummy" unique_id=1930060997]
+z_index = -1
+position = Vector2(0, -16)
+mesh = SubResource("CapsuleMesh_fjx07")
+
+[node name="DummyHitbox" type="Area2D" parent="Dummy" unique_id=764522397]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/DummyHitbox" unique_id=1226441232]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_fjx07")

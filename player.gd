@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var dash_cooldown: Timer
 @onready var proximity_prompt_panel: Panel = $ProximityUi/ProximityPromptPanel
 @onready var label: Label = $ProximityUi/ProximityPromptPanel/Label
+@onready var camera: Camera2D = $Camera2D
+@onready var flip_pivot: Node2D = $FlipPivot
 
 
 var DASH_DURATION = 0.1
@@ -71,8 +73,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		if direction == -1:
 			lit_animated_sprite_2d.flip_h = true
+			flip_pivot.scale.x = -1
+			
 		elif direction == 1:
 			lit_animated_sprite_2d.flip_h = false
+			flip_pivot.scale.x = 1
 		#change_state(1)
 		
 	else:
@@ -119,6 +124,8 @@ func take_damage(damage: int):
 	if health == 0 or health < 0:
 		die()
 		
+	GlobalFunctions.shake_screen(camera, 2.0, 0.2)
+		
 func die():
 	pass
 	
@@ -145,7 +152,8 @@ func _on_player_hitbox_area_exited(area: Area2D) -> void:
 	hide_proximity_prompt()
 	is_in_area = false
 
-
+func deal_damage(damage: int, target: Node):
+	print("dealth " + str(damage) + " to " + str(target))
 		
 func interact():
 	match current_interaction_type:

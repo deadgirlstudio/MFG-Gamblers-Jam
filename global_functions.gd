@@ -1,6 +1,7 @@
 extends Node
 
-
+var times = 0
+var pos_before_shake: Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -30,7 +31,8 @@ func save_all(l_checkpoint: Node):
 	save_file.store_line(json_string)
 	
 func load_all():
-	pass
+	var save_file = FileAccess.open("user://SaveGame.json", FileAccess.READ)
+	
 		
 		
 func play_sound(sound_path: String, pitch: float):
@@ -42,9 +44,13 @@ func play_sound(sound_path: String, pitch: float):
 	audio_player.pitch_scale = pitch
 	audio_player.play()
 	
-	
-	
-	
+func shake_screen(cam: Camera2D, intensity: float, shake_time: float):
+	var elapsed = 0.0
+	while elapsed < shake_time:
+		cam.offset = Vector2(randf_range(-intensity, intensity), randf_range(-intensity, intensity))
+		elapsed += get_process_delta_time()
+		await get_tree().process_frame
+	cam.offset = Vector2.ZERO
 	
 	
 	
