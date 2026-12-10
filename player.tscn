@@ -33,7 +33,6 @@
 [ext_resource type="Texture2D" uid="uid://bihg6so8rqe08" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-00.png" id="23_oybyf"]
 [ext_resource type="Texture2D" uid="uid://blne7c8ax5obt" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-02.png" id="24_xry5e"]
 [ext_resource type="Texture2D" uid="uid://bg3wlseow38fq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-03.png" id="25_h6w8y"]
-[ext_resource type="Texture2D" uid="uid://hhia7uhhq4vx" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-01.png" id="27_86rna"]
 [ext_resource type="Texture2D" uid="uid://dk0apr65uqhqo" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-rdy-00.png" id="28_xg1a7"]
 [ext_resource type="Texture2D" uid="uid://ye4wlcw3qq07" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack-3-end-00.png" id="29_ob4mi"]
 [ext_resource type="Texture2D" uid="uid://pfxvi62x5ywh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-02.png" id="30_ax26h"]
@@ -54,12 +53,45 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(27, 53)
 
+[sub_resource type="Animation" id="Animation_fddr8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LitAnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"wall jump"]
+}
+
 [sub_resource type="Animation" id="Animation_0e48y"]
 resource_name = "placeholder"
 
+[sub_resource type="Animation" id="Animation_oybyf"]
+resource_name = "pogo"
+length = 2.1978
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LitAnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"wall jump"]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_epypp"]
 _data = {
-&"placeholder": SubResource("Animation_0e48y")
+&"RESET": SubResource("Animation_fddr8"),
+&"placeholder": SubResource("Animation_0e48y"),
+&"pogo": SubResource("Animation_oybyf")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_epypp"]
@@ -116,7 +148,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("13_fddr8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack air",
 "speed": 5.0
 }, {
@@ -206,24 +238,21 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.8,
+"duration": 0.5,
 "texture": ExtResource("4_ny14h")
 }, {
-"duration": 0.5,
-"texture": ExtResource("27_86rna")
-}, {
-"duration": 0.6,
+"duration": 0.8,
 "texture": ExtResource("28_xg1a7")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": ExtResource("29_ob4mi")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": ExtResource("13_fddr8")
 }],
 "loop": 0,
 "name": &"pogo",
-"speed": 7.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -273,7 +302,8 @@ font_size = 8
 size = Vector2(34, 56)
 
 [node name="Player" type="CharacterBody2D" unique_id=1140276584 node_paths=PackedStringArray("dash_timer", "dash_cooldown")]
-collision_layer = 2
+collision_layer = 5
+platform_floor_layers = 4294901761
 script = ExtResource("1_b88wv")
 dash_timer = NodePath("DashTimer")
 dash_cooldown = NodePath("DashCooldown")
@@ -300,7 +330,7 @@ material = SubResource("ShaderMaterial_epypp")
 position = Vector2(4.000029, 3.0000043)
 scale = Vector2(1.7218672, 2.0144346)
 sprite_frames = SubResource("SpriteFrames_kefrt")
-animation = &"air up"
+animation = &"wall jump"
 autoplay = "idle"
 metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 
@@ -396,6 +426,7 @@ shape = SubResource("RectangleShape2D_fjx07")
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/MovingState" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/JumpingState" method="_on_lit_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/AttackingState" method="_on_lit_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="DashTimer" to="StateMachine/DashingState" method="_on_dash_timer_timeout"]
