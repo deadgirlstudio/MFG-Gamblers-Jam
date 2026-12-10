@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dehoptb48rdqp" path="res://assets/test assets/Enemies/ezgif-614ee329351f21be.png" id="2_qi2p4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddo7v"]
-size = Vector2(10, 44.4)
+size = Vector2(22, 20.319996)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
 atlas = ExtResource("2_qi2p4")
@@ -610,7 +610,7 @@ script = ExtResource("1_4gyqm")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1840991327]
 position = Vector2(0, -15.51001)
-collision_layer = 0
+collision_layer = 5
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CharacterBody2D" unique_id=1283105685]
 position = Vector2(0, -7.199981)
@@ -621,12 +621,12 @@ metadata/hitbox_type = "harmful"
 metadata/damage = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/EnemyHitbox" unique_id=1679228783]
-position = Vector2(0, -20.369995)
+position = Vector2(0, -8.329992)
 shape = SubResource("RectangleShape2D_ddo7v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=303685266]
-position = Vector2(0, -20.97998)
-scale = Vector2(0.25, 0.25)
+position = Vector2(-2, -8.48999)
+scale = Vector2(0.35999998, 0.104496464)
 sprite_frames = SubResource("SpriteFrames_ddo7v")
 frame_progress = 0.86630696
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://co22ipkiqkjv7" path="res://test.gd" id="1_0e48y"]
 [ext_resource type="PackedScene" uid="uid://dydy08duw2lhf" path="res://player.tscn" id="2_0e48y"]
 [ext_resource type="PackedScene" uid="uid://cg808l58igcrq" path="res://enemy.tscn" id="3_0hol4"]
+[ext_resource type="PackedScene" uid="uid://gorduk1ir7xy" path="res://enemy_template.tscn" id="5_kdubu"]
 [ext_resource type="Script" uid="uid://dy83ht05qa7aa" path="res://ui.gd" id="5_q6r6c"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
@@ -223,3 +224,6 @@ mesh = SubResource("CapsuleMesh_fjx07")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/DummyHitbox" unique_id=1226441232]
 position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_fjx07")
+
+[node name="enemy template" parent="." unique_id=724658046 instance=ExtResource("5_kdubu")]
+position = Vector2(409, 311)

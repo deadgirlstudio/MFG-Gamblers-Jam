@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://dydy08duw2lhf"]
+
+[ext_resource type="Script" uid="uid://b7hxr74rtdxc7" path="res://player.gd" id="1_b88wv"]
+[ext_resource type="Texture2D" uid="uid://df565m2nxyx2r" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-00.png" id="2_pgbbb"]
+[ext_resource type="Texture2D" uid="uid://ce4wdry82qupv" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-01.png" id="3_331ug"]
+[ext_resource type="Texture2D" uid="uid://cf14u7ykmxow7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-02.png" id="4_ny14h"]
+[ext_resource type="Texture2D" uid="uid://26rmtc23mpi8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-00.png" id="5_ibah8"]
+[ext_resource type="Texture2D" uid="uid://d351wjxaipxpf" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-01.png" id="6_3iwfv"]
+[ext_resource type="Texture2D" uid="uid://byxiqp4grx1uy" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-02.png" id="7_qwsg1"]
+[ext_resource type="Texture2D" uid="uid://uun1bc3rknr8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-03.png" id="8_1xqrm"]
+[ext_resource type="Texture2D" uid="uid://cabxgxmmqk8wq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-04.png" id="9_bfour"]
+[ext_resource type="Texture2D" uid="uid://bgopipyw6gpd8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-00.png" id="10_8gr2b"]
+[ext_resource type="Texture2D" uid="uid://puji4d4rwx3m" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-01.png" id="11_vl8ci"]
+[ext_resource type="Texture2D" uid="uid://db7i7hg5fymdg" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-02.png" id="12_ieltc"]
+[ext_resource type="Texture2D" uid="uid://dey602mbhkdp5" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-03.png" id="13_fddr8"]
+[ext_resource type="Texture2D" uid="uid://dv6gjyvbrm6k7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-00.png" id="14_oybyf"]
+[ext_resource type="Texture2D" uid="uid://b6g5er8akpopl" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-01.png" id="15_ajfva"]
+[ext_resource type="Texture2D" uid="uid://d10os626mav2f" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-00.png" id="16_5ef02"]
+[ext_resource type="Texture2D" uid="uid://brmujfq4duqnh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-01.png" id="17_pfmca"]
+[ext_resource type="Texture2D" uid="uid://djxq8ld7ruumb" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-00.png" id="18_76oay"]
+[ext_resource type="Texture2D" uid="uid://ftatewl5lvcr" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-01.png" id="19_b4uyv"]
+[ext_resource type="Texture2D" uid="uid://b4iyvrw27a0gm" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-02.png" id="20_tw8ou"]
+[ext_resource type="Texture2D" uid="uid://crlsk7nibhisj" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-03.png" id="21_ygbnx"]
+[ext_resource type="Texture2D" uid="uid://742lkx6y8c7u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-00.png" id="22_v2t6f"]
+[ext_resource type="Texture2D" uid="uid://b1fwqs3lm2v31" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-01.png" id="23_l3lcn"]
+[ext_resource type="Texture2D" uid="uid://blne7c8ax5obt" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-02.png" id="24_xry5e"]
+[ext_resource type="Texture2D" uid="uid://bg3wlseow38fq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-03.png" id="25_h6w8y"]
+[ext_resource type="Texture2D" uid="uid://dnlgkk5p8613d" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-00.png" id="26_yem3p"]
+[ext_resource type="Texture2D" uid="uid://hhia7uhhq4vx" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-01.png" id="27_86rna"]
+[ext_resource type="Texture2D" uid="uid://dk0apr65uqhqo" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-rdy-00.png" id="28_xg1a7"]
+[ext_resource type="Texture2D" uid="uid://ye4wlcw3qq07" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack-3-end-00.png" id="29_ob4mi"]
+[ext_resource type="Texture2D" uid="uid://pfxvi62x5ywh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-02.png" id="30_ax26h"]
+[ext_resource type="Texture2D" uid="uid://c5qhlbwvtqy6u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-03.png" id="31_kh4g0"]
+[ext_resource type="Texture2D" uid="uid://bauuplycwwxpu" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-04.png" id="32_mgmjd"]
+[ext_resource type="Texture2D" uid="uid://c8ctfmndevvmd" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-05.png" id="33_va2xi"]
+[ext_resource type="Script" uid="uid://bvu4t2pr8ug88" path="res://scrips/state_machine.gd" id="34_fkf2u"]
+[ext_resource type="Script" uid="uid://5m8l7fjfbr7k" path="res://scrips/moving_state.gd" id="35_pgbbb"]
+[ext_resource type="Script" uid="uid://dgfk4qas6ac6g" path="res://scrips/dashing_state.gd" id="35_s7jk6"]
+[ext_resource type="Script" uid="uid://ds6cwdis0jh82" path="res://scrips/idle_state.gd" id="36_feeoa"]
+[ext_resource type="Script" uid="uid://ds6nxd3ocy6by" path="res://scrips/jumping_state.gd" id="37_m6nxt"]
+[ext_resource type="Script" uid="uid://bkb37bf802iig" path="res://scrips/falling_state.gd" id="38_ym00c"]
+[ext_resource type="Script" uid="uid://dyniry3h0lmtr" path="res://scrips/walljumping_state.gd" id="40_331ug"]
+[ext_resource type="Script" uid="uid://bwjrae6qn5j1y" path="res://scrips/attacking_state.gd" id="41_ny14h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(27, 53)
+
+[sub_resource type="Animation" id="Animation_0e48y"]
+resource_name = "placeholder"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_epypp"]
+_data = {
+&"placeholder": SubResource("Animation_0e48y")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_epypp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kefrt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pgbbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_331ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ny14h")
+}],
+"loop": 0,
+"name": &"air up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_ibah8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3iwfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qwsg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1xqrm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bfour")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_8gr2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vl8ci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ieltc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fddr8")
+}],
+"loop": 1,
+"name": &"attack air",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("14_oybyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ajfva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ajfva")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 42.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_5ef02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pfmca")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_76oay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_b4uyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tw8ou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ygbnx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_v2t6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_l3lcn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xry5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_h6w8y")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("26_yem3p")
+}, {
+"duration": 0.5,
+"texture": ExtResource("27_86rna")
+}, {
+"duration": 0.7,
+"texture": ExtResource("28_xg1a7")
+}, {
+"duration": 1.4,
+"texture": ExtResource("29_ob4mi")
+}],
+"loop": 0,
+"name": &"pogo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_oybyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ajfva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_ax26h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_kh4g0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_mgmjd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_va2xi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ajfva")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q6vxt"]
+font_size = 8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjx07"]
+size = Vector2(34, 56)
+
+[node name="Player" type="CharacterBody2D" unique_id=1140276584 node_paths=PackedStringArray("dash_timer", "dash_cooldown")]
+collision_layer = 2
+script = ExtResource("1_b88wv")
+dash_timer = NodePath("DashTimer")
+dash_cooldown = NodePath("DashCooldown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=593845796]
+position = Vector2(2, 12)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="PlayerHitbox" type="Area2D" parent="." unique_id=1245225112]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHitbox" unique_id=1798239246]
+position = Vector2(1.5, 11.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2016505011]
+position = Vector2(-1, 0)
+position_smoothing_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894846817]
+libraries/ = SubResource("AnimationLibrary_epypp")
+
+[node name="LitAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2126337672]
+material = SubResource("ShaderMaterial_epypp")
+position = Vector2(4.000029, 3.0000043)
+scale = Vector2(1.7218672, 2.0144346)
+sprite_frames = SubResource("SpriteFrames_kefrt")
+animation = &"fall"
+autoplay = "idle"
+metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
+
+[node name="parry timer" type="Timer" parent="." unique_id=523680717]
+
+[node name="overclock timer" type="Timer" parent="." unique_id=2105671371]
+
+[node name="StateMachine" type="Node" parent="." unique_id=754714861 node_paths=PackedStringArray("init_state")]
+script = ExtResource("34_fkf2u")
+init_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://bvu4t2pr8ug88"
+
+[node name="MovingState" type="Node" parent="StateMachine" unique_id=1128603564]
+script = ExtResource("35_pgbbb")
+metadata/_custom_type_script = "uid://5m8l7fjfbr7k"
+
+[node name="DashingState" type="Node" parent="StateMachine" unique_id=845734784 node_paths=PackedStringArray("dash_timer", "lit_animated_sprite_2d")]
+script = ExtResource("35_s7jk6")
+dash_timer = NodePath("../../DashTimer")
+lit_animated_sprite_2d = NodePath("../../LitAnimatedSprite2D")
+metadata/_custom_type_script = "uid://dgfk4qas6ac6g"
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=233687912]
+script = ExtResource("36_feeoa")
+metadata/_custom_type_script = "uid://ds6cwdis0jh82"
+
+[node name="JumpingState" type="Node" parent="StateMachine" unique_id=589775332 node_paths=PackedStringArray("player")]
+script = ExtResource("37_m6nxt")
+player = NodePath("../..")
+metadata/_custom_type_script = "uid://ds6nxd3ocy6by"
+
+[node name="FallingState" type="Node" parent="StateMachine" unique_id=1080997956]
+script = ExtResource("38_ym00c")
+metadata/_custom_type_script = "uid://bkb37bf802iig"
+
+[node name="WallJumpingState" type="Node" parent="StateMachine" unique_id=1220308222]
+script = ExtResource("40_331ug")
+metadata/_custom_type_script = "uid://dyniry3h0lmtr"
+
+[node name="AttackingState" type="Node" parent="StateMachine" unique_id=948611866]
+script = ExtResource("41_ny14h")
+metadata/_custom_type_script = "uid://bwjrae6qn5j1y"
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=2015190454]
+wait_time = 0.5
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1757989432]
+wait_time = 0.3
+one_shot = true
+
+[node name="ProximityUi" type="Control" parent="." unique_id=1546274123]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ProximityPromptPanel" type="Panel" parent="ProximityUi" unique_id=270807048]
+visible = false
+layout_mode = 0
+offset_left = -28.0
+offset_top = -48.0
+offset_right = 32.0
+offset_bottom = -24.0
+
+[node name="Label" type="Label" parent="ProximityUi/ProximityPromptPanel" unique_id=926615459]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 60.0
+offset_bottom = 23.0
+text = "DESC"
+label_settings = SubResource("LabelSettings_q6vxt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key" type="Label" parent="ProximityUi/ProximityPromptPanel" unique_id=1131173600]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 23.0
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlipPivot" type="Node2D" parent="." unique_id=798208354]
+
+[node name="AttackHitbox" type="Area2D" parent="FlipPivot" unique_id=1882218296]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlipPivot/AttackHitbox" unique_id=1966651229]
+position = Vector2(32.64, 12)
+shape = SubResource("RectangleShape2D_fjx07")
+
+[connection signal="area_entered" from="PlayerHitbox" to="." method="_on_player_hitbox_area_entered"]
+[connection signal="area_exited" from="PlayerHitbox" to="." method="_on_player_hitbox_area_exited"]
+[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine" method="_on_lit_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/MovingState" method="_on_lit_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="LitAnimatedSprite2D" to="StateMachine/JumpingState" method="_on_lit_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
+[connection signal="timeout" from="DashTimer" to="StateMachine/DashingState" method="_on_dash_timer_timeout"]

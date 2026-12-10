@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://b71u867gnsxiy"]
+
+[ext_resource type="Script" uid="uid://co22ipkiqkjv7" path="res://test.gd" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://dydy08duw2lhf" path="res://player.tscn" id="2_0e48y"]
+[ext_resource type="PackedScene" uid="uid://cg808l58igcrq" path="res://enemy.tscn" id="3_0hol4"]
+[ext_resource type="PackedScene" uid="uid://gorduk1ir7xy" path="res://enemy_template.tscn" id="5_kdubu"]
+[ext_resource type="Script" uid="uid://dy83ht05qa7aa" path="res://ui.gd" id="5_q6r6c"]
+
+[sub_resource type="Animation" id="Animation_0hol4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(401, 388)]
+}
+
+[sub_resource type="Animation" id="Animation_q6r6c"]
+resource_name = "move"
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 2.7333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(741, 335), Vector2(401, 388), Vector2(741, 335)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kdubu"]
+_data = {
+&"RESET": SubResource("Animation_0hol4"),
+&"move": SubResource("Animation_q6r6c")
+}
+
+[sub_resource type="QuadMesh" id="QuadMesh_5mpec"]
+size = Vector2(0.5, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6vxt"]
+size = Vector2(580, 202)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q6vxt"]
+size = Vector3(44.76, 82.88, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yced0"]
+size = Vector2(64, 136)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fjx07"]
+radius = 15.347
+height = 58.642
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fjx07"]
+radius = 16.0
+height = 59.72
+
+[node name="Node2D" type="Node2D" unique_id=152480747]
+script = ExtResource("1_0e48y")
+
+[node name="KayleBratwurst" type="Sprite2D" parent="." unique_id=1436122587]
+position = Vector2(401, 388)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="KayleBratwurst" unique_id=1050386340]
+libraries/ = SubResource("AnimationLibrary_kdubu")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2009724353]
+position = Vector2(0, -256)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground" unique_id=1311631998]
+position = Vector2(573.87933, 730.97766)
+rotation = -3.1415925
+scale = Vector2(1158.2761, 202.19635)
+mesh = SubResource("QuadMesh_5mpec")
+
+[node name="GroundCollisionShape" type="CollisionShape2D" parent="Ground" unique_id=1202696956]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="GroundArea" type="Area2D" parent="Ground" unique_id=1964905373]
+
+[node name="GroundCollision" type="CollisionShape2D" parent="Ground/GroundArea" unique_id=649709032]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="Ground3" type="StaticBody2D" parent="." unique_id=1435142917]
+position = Vector2(-368, 16)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground3" unique_id=1597071079]
+position = Vector2(573.87933, 730.97766)
+rotation = -3.1415925
+scale = Vector2(1158.2761, 202.19635)
+mesh = SubResource("QuadMesh_5mpec")
+
+[node name="GroundCollisionShape" type="CollisionShape2D" parent="Ground3" unique_id=1457978596]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="GroundArea" type="Area2D" parent="Ground3" unique_id=255443610]
+
+[node name="GroundCollision" type="CollisionShape2D" parent="Ground3/GroundArea" unique_id=827402062]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="Ground4" type="StaticBody2D" parent="." unique_id=2096220223]
+position = Vector2(-1056, 16)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground4" unique_id=799868797]
+position = Vector2(573.87933, 730.97766)
+rotation = -3.1415925
+scale = Vector2(1158.2761, 202.19635)
+mesh = SubResource("QuadMesh_5mpec")
+
+[node name="GroundCollisionShape" type="CollisionShape2D" parent="Ground4" unique_id=999955056]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="GroundArea" type="Area2D" parent="Ground4" unique_id=1179138145]
+
+[node name="GroundCollision" type="CollisionShape2D" parent="Ground4/GroundArea" unique_id=789636370]
+position = Vector2(574, 731)
+shape = SubResource("RectangleShape2D_q6vxt")
+
+[node name="Checkpoint" type="Node2D" parent="Ground4" unique_id=1953092074]
+position = Vector2(574, 600)
+metadata/proximity_prompt_description = "Save"
+metadata/interaction_type = "save"
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground4/Checkpoint" unique_id=1796659921]
+position = Vector2(1.9999995, -35.28)
+scale = Vector2(1.429848, 1.6583012)
+mesh = SubResource("BoxMesh_q6vxt")
+
+[node name="CheckpointInteractionHitbox" type="Area2D" parent="Ground4/Checkpoint" unique_id=436038152]
+metadata/hitbox_type = "interaction"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4/Checkpoint/CheckpointInteractionHitbox" unique_id=822703862]
+position = Vector2(2, -36)
+shape = SubResource("RectangleShape2D_yced0")
+metadata/hitbox_type = "interaction"
+
+[node name="Player" parent="." unique_id=1140276584 groups=["save"] instance=ExtResource("2_0e48y")]
+position = Vector2(576, 328)
+
+[node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
+material = SubResource("ShaderMaterial_q6r6c")
+metadata/_custom_type_script = "uid://cekuun21ika3v"
+
+[node name="SoundHandler" type="Node2D" parent="." unique_id=233120845]
+
+[node name="Enemy" parent="." unique_id=75958573 instance=ExtResource("3_0hol4")]
+position = Vector2(760, 386.49)
+
+[node name="Ui" type="Control" parent="." unique_id=2077297339]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_q6r6c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Ui" unique_id=2091378234]
+
+[node name="PlayerUi" type="Control" parent="Ui/CanvasLayer" unique_id=679457907]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar" type="ProgressBar" parent="Ui/CanvasLayer/PlayerUi" unique_id=616191509]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 264.0
+offset_bottom = 35.0
+value = 100.0
+show_percentage = false
+
+[node name="SaveUi" type="Control" parent="Ui/CanvasLayer" unique_id=884414904]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SavePanel" type="Panel" parent="Ui/CanvasLayer/SaveUi" unique_id=1869996576]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 512.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/CanvasLayer/SaveUi/SavePanel" unique_id=1033750686]
+custom_minimum_size = Vector2(461, 400)
+custom_maximum_size = Vector2(676, 400)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 95.0
+
+[node name="Button" type="Button" parent="Ui/CanvasLayer/SaveUi/SavePanel/VBoxContainer" unique_id=1109704933]
+layout_mode = 2
+text = "Save nr1"
+
+[node name="Dummy" type="Node2D" parent="." unique_id=870754231]
+position = Vector2(0, 632)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Dummy" unique_id=1930060997]
+z_index = -1
+position = Vector2(0, -16)
+mesh = SubResource("CapsuleMesh_fjx07")
+
+[node name="DummyHitbox" type="Area2D" parent="Dummy" unique_id=764522397]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/DummyHitbox" unique_id=1226441232]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_fjx07")
+
+[node name="enemy template" parent="." unique_id=724658046 instance=ExtResource("5_kdubu")]
+position = Vector2(376, 241)

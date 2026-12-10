@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://gorduk1ir7xy"]
+
+[ext_resource type="Script" uid="uid://btt23aaar6j32" path="res://Enemy_template.gd" id="1_4auax"]
+[ext_resource type="Script" uid="uid://cxowwnbsd7qq1" path="res://state_machine_template.gd" id="2_vf7x7"]
+[ext_resource type="Script" uid="uid://bfobii17kugck" path="res://state_template.gd" id="3_tfq26"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7wpg7"]
+
+[node name="enemy template" type="CharacterBody2D" unique_id=724658046]
+script = ExtResource("1_4auax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508689621]
+shape = SubResource("RectangleShape2D_7wpg7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964894260]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=608950262]
+
+[node name="State Machine Template" type="Node" parent="." unique_id=127858901]
+script = ExtResource("2_vf7x7")
+
+[node name="State template" type="Node" parent="State Machine Template" unique_id=284935027]
+script = ExtResource("3_tfq26")

@@ -92,6 +92,12 @@ BREAK={
 
 locale/translations_pot_files=PackedStringArray("res://dialogue.dialogue")
 
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player attack"
+2d_physics/layer_3="enemy attack"
+
 [physics]
 
 common/physics_jitter_fix=0.0

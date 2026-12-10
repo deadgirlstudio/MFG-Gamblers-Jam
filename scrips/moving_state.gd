@@ -11,6 +11,5 @@ func enter():
 func handle_input(event: InputEvent):
 	if event.is_action_pressed("ui_accept"):
 		state_machine.change_state("jumpingstate")
-
 	else:
 		handle_common_input(event)

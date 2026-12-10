@@ -12,7 +12,7 @@ var wait_time = 1
 var turn_speed = 0.3
 var is_moving = true
 
-var SPEED: float = 200
+var SPEED: float = 50
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
