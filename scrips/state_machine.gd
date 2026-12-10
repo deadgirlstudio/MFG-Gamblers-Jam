@@ -4,6 +4,7 @@ class_name StateMachine
 @onready var player: CharacterBody2D = $".."
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $"../LitAnimatedSprite2D"
 @export var init_state: State
+@export var enabled: bool = true
 var current_state: State
 var states: Dictionary = {}
 var previous_state: State
@@ -52,8 +53,9 @@ func update_auto_transitions() -> void:
 		change_state("movingstate")
 
 func _input(event: InputEvent) -> void:
-	if current_state:
-		current_state.handle_input(event)
+	if enabled:
+		if current_state:
+			current_state.handle_input(event)
 
 func change_state(new_state_name: String):
 	var new_state: State = states.get(new_state_name.to_lower())

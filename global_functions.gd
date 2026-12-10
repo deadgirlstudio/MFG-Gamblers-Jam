@@ -6,6 +6,8 @@ const SAVE_PATH = "user://SaveGame.json"
 func wait(seconds: float):
 	await get_tree().create_timer(seconds).timeout
 
+
+
 # Saves the position of the latest checkpoint.
 # TODO: also save the nodes in the "save" group (the player is already in it)
 func save_all(l_checkpoint: Node):

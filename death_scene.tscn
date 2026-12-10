@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://yb5wxwbnmj6v"]
+
+[ext_resource type="Script" uid="uid://c6j5h7brin3uw" path="res://death_scene.gd" id="1_bea04"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yced0"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_q6vxt"]
+Panel/styles/panel = SubResource("StyleBoxFlat_yced0")
+
+[sub_resource type="LabelSettings" id="LabelSettings_q6vxt"]
+line_spacing = 3.53
+paragraph_spacing = 3.29
+font_size = 73
+
+[node name="DeathScene" type="Node2D" unique_id=1748016670]
+script = ExtResource("1_bea04")
+
+[node name="Control" type="Control" parent="." unique_id=1191098650]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=748315647]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = SubResource("Theme_q6vxt")
+
+[node name="Label" type="Label" parent="Control/Panel" unique_id=297425779]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 192.0
+offset_right = 808.0
+offset_bottom = 384.0
+text = "You died"
+label_settings = SubResource("LabelSettings_q6vxt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=264227967]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 384.0
+offset_right = 736.0
+offset_bottom = 448.0
+text = "Respawn"
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

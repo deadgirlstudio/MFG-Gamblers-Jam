@@ -13,6 +13,7 @@ signal health_changed(new_health: int)
 @onready var flip_pivot: Node2D = $FlipPivot
 @onready var parry_timer: Timer = $"parry timer"
 @onready var attack_hitbox: Area2D = $FlipPivot/AttackHitbox
+@onready var state_machine: StateMachine = $StateMachine
 
 const SPRITE_TINT_SHADER = preload("uid://i1myi3gffali")
 const PARRY_TINT = Color(1, 1, 1)
@@ -33,7 +34,9 @@ var is_dashing = false
 var is_attacking: bool = false
 var attack_time: float = 0.2
 var attack_damage: float = 10
-var damage_time: float = 0.05
+var damage_time: float = 0.1
+var is_dead: bool = false
+
 
 var last_direction: float = 1.0 # 1 = facing right, -1 = facing left
 var gravity_enabled: bool = true
@@ -123,7 +126,7 @@ func take_damage(damage: int):
 		print("taken damage, health: " + str(health))
 
 		GlobalFunctions.shake_screen(camera, 2.0, 0.2)
-		if health <= 0:
+		if health == 0 or health < 0:
 			die()
 			
 		lit_animated_sprite_2d.material.set_shader_parameter("enabled", true)
@@ -134,15 +137,21 @@ func take_damage(damage: int):
 		print("parried damage")
 
 func die():
-	pass
+	is_dead = true
+	ignore_input = true
+	state_machine.enabled = false
+	get_tree().change_scene_to_file("res://death_scene.tscn")
+	
+	
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and is_in_area:
-		interact()
-	elif event.is_action_pressed("parry") and can_parry:
-		parry()
-	elif event.is_action_pressed("attack") and !is_attacking:
-		attack()
+	if !ignore_input:
+		if event.is_action_pressed("interact") and is_in_area:
+			interact()
+		elif event.is_action_pressed("parry") and can_parry:
+			parry()
+		elif Input.is_action_just_pressed("attack") and !is_attacking:
+			attack()
 	
 	
 
@@ -150,19 +159,24 @@ func _on_player_hitbox_area_entered(area: Area2D) -> void:
 	# get_meta with a default value, so areas without this metadata don't throw an error
 	var hitbox_type = area.get_meta("hitbox_type", "")
 
-	if hitbox_type == "harmful":
-		take_damage(area.get_meta("damage", 0))
+	match hitbox_type:
+		"harmful":
+			take_damage(area.get_meta("damage", 0))
+		"interaction":
+			is_in_area = true
+			var node = area.get_parent()
+			var prompt_description = str(node.get_meta("proximity_prompt_description", ""))
+			var interaction_type = node.get_meta("interaction_type", "")
+			current_interaction_type = interaction_type
+			show_proximity_prompt(prompt_description)
+			match interaction_type:
+				"save":
+					latest_checkpoint = node
+		"killbox":
+			die()
+		
 
-	elif hitbox_type == "interaction":
-		is_in_area = true
-		var node = area.get_parent()
-		var prompt_description = str(node.get_meta("proximity_prompt_description", ""))
-		var interaction_type = node.get_meta("interaction_type", "")
-		current_interaction_type = interaction_type
-		show_proximity_prompt(prompt_description)
 
-		if interaction_type == "save":
-			latest_checkpoint = node
 
 func _on_player_hitbox_area_exited(area: Area2D) -> void:
 	# only for interaction areas, otherwise e.g. an enemy hitbox leaving would hide the "Save" prompt
@@ -189,13 +203,12 @@ func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 			
 	
 func deal_damage(damage: int, target: Node):
-	if target.get_meta("health", ""):
+	if target.has_meta("health"):
 		var new_health = target.get_meta("health", "") - damage
 		var shader_mat: ShaderMaterial
 		target.set_meta("health", new_health)
-		for child in target.get_children():
-			if child is MeshInstance2D or child is MeshInstance2D or child is Sprite2D or child is AnimatedSprite2D:
-				print(child.name)
+		for child in target.get_child(0).get_children():
+			if child is MeshInstance2D or child is Sprite2D or child is AnimatedSprite2D:
 				shader_mat = ShaderMaterial.new()
 				shader_mat.shader = SPRITE_TINT_SHADER
 				child.material = shader_mat

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cg808l58igcrq" path="res://enemy.tscn" id="3_0hol4"]
 [ext_resource type="PackedScene" uid="uid://gorduk1ir7xy" path="res://enemy_template.tscn" id="5_kdubu"]
 [ext_resource type="Script" uid="uid://dy83ht05qa7aa" path="res://ui.gd" id="5_q6r6c"]
+[ext_resource type="AudioStream" uid="uid://bcs8wdgu07y3s" path="res://assets/test assets/Audio/level_full.ogg" id="6_kdubu"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
 length = 0.001
@@ -66,7 +67,10 @@ height = 58.642
 radius = 16.0
 height = 59.72
 
-[node name="Node2D" type="Node2D" unique_id=152480747]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jper"]
+size = Vector2(2352, 192)
+
+[node name="Main" type="Node2D" unique_id=152480747]
 script = ExtResource("1_0e48y")
 
 [node name="KayleBratwurst" type="Sprite2D" parent="." unique_id=1436122587]
@@ -231,3 +235,14 @@ shape = SubResource("CapsuleShape2D_fjx07")
 
 [node name="enemy template" parent="." unique_id=724658046 instance=ExtResource("5_kdubu")]
 position = Vector2(409, 311)
+
+[node name="KillBox" type="Area2D" parent="." unique_id=679420964]
+metadata/hitbox_type = "killbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox" unique_id=476939469]
+position = Vector2(0, 1152)
+shape = SubResource("RectangleShape2D_4jper")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=75375500]
+stream = ExtResource("6_kdubu")
+autoplay = true

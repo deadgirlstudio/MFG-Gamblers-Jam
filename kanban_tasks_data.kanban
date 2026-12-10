@@ -16,7 +16,11 @@
 				"81baefc2-b47d-4c2d-8a97-e9b0ad77df47",
 				"7223a8dc-0479-4013-9b41-af24c411e687",
 				"e79b9628-8064-4556-a609-12c8c7bf4634",
+				"92ab78b8-c179-47fa-bc5e-727443ace8a1",
+				"8bff3e79-e2b1-4ae9-81b2-76bce6fc7cc5",
 				"1fe8e642-6ecc-4e91-b7e3-d656e8493bbf",
+				"699407c8-5e52-4d15-8dde-b42b752a2084",
+				"6d2e7dfd-bf48-46c1-ad4d-8a5be444fa0f",
 				"25cd2224-89af-44af-9ce0-aee0e7860e2e",
 				"1250eb0a-5d2f-4c8b-b46d-f4a734ff33a6"
 			]
@@ -25,13 +29,16 @@
 			"uuid": "ad63d751-f93b-4c3c-b609-34593944f554",
 			"title": "Doing",
 			"tasks": [
-				"d2f208dc-1e71-4b53-b2a2-94ab73bb09f8"
+				"b3541163-1963-4d9c-b863-7b7e6915af34"
 			]
 		},
 		{
 			"uuid": "058b280e-5a4f-4d2a-bdf4-9d743d876f25",
 			"title": "Done",
-			"tasks": []
+			"tasks": [
+				"d2f208dc-1e71-4b53-b2a2-94ab73bb09f8",
+				"c298a9ff-aee0-499f-81a7-9201402de972"
+			]
 		}
 	],
 	"tasks": [
@@ -94,6 +101,48 @@
 		{
 			"uuid": "d2f208dc-1e71-4b53-b2a2-94ab73bb09f8",
 			"title": "Attacks",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "c298a9ff-aee0-499f-81a7-9201402de972",
+			"title": "Add Menu UI",
+			"description": "Work on main menu + Work on pause menu\n",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "92ab78b8-c179-47fa-bc5e-727443ace8a1",
+			"title": "Add Gameplay UI",
+			"description": "Work on health, stamina, ect",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "8bff3e79-e2b1-4ae9-81b2-76bce6fc7cc5",
+			"title": "Make level from level design",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "6d2e7dfd-bf48-46c1-ad4d-8a5be444fa0f",
+			"title": "Make NPCs",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "b3541163-1963-4d9c-b863-7b7e6915af34",
+			"title": "add pogo-ing",
+			"description": "",
+			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
+			"steps": []
+		},
+		{
+			"uuid": "699407c8-5e52-4d15-8dde-b42b752a2084",
+			"title": "Add various enemies",
 			"description": "",
 			"category": "e020dc5d-1347-4de1-b23f-d9f835da46dd",
 			"steps": []

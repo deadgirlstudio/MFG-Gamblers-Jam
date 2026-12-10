@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b3pj1e750xnx6"]
+
+[ext_resource type="Script" uid="uid://b6pfije4p3dsg" path="res://creditscene.gd" id="1_des44"]
+
+[node name="Control" type="Control" unique_id=252609787]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_des44")
+
+[node name="Panel" type="Panel" parent="." unique_id=449705990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=316737276]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 168.0
+offset_bottom = 109.0
+text = "Credits:"
+
+[node name="Return" type="Button" parent="." unique_id=1044618553]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = -53.0
+offset_right = 142.0
+offset_bottom = -22.0
+grow_vertical = 0
+text = "Back to menu"
+
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

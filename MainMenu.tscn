@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dy0hmmocspecg"]
+
+[ext_resource type="Script" uid="uid://hvy2sjofxpmb" path="res://main_menu.gd" id="1_eiy7p"]
+[ext_resource type="Texture2D" uid="uid://8us4r6korl6v" path="res://scrips/Menu_placeholder.png" id="2_h7a2f"]
+[ext_resource type="AudioStream" uid="uid://d0q81hseli1vp" path="res://assets/test assets/Audio/titletheme.ogg" id="3_h7a2f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c80qg"]
+texture = ExtResource("2_h7a2f")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjwba"]
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c80qg"]
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="MainMenu" type="Control" unique_id=492327255]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eiy7p")
+
+[node name="Panel" type="Panel" parent="." unique_id=974279831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_c80qg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=924140317]
+layout_mode = 1
+offset_top = 63.0
+offset_right = 251.0
+offset_bottom = 193.0
+theme_override_constants/separation = -1
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=489291660]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6224119, 0.976348, 0.6489335, 1)
+theme_override_colors/font_focus_color = Color(0, 0.8322044, 0.09137731, 1)
+theme_override_colors/font_pressed_color = Color(0.50014836, 0.6533543, 0.078729935, 1)
+theme_override_colors/font_hover_color = Color(0, 0.83137256, 0.09019608, 1)
+theme_override_colors/font_disabled_color = Color(0.36, 0.36, 0.36, 0.5019608)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_kjwba")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1470642750]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_c80qg")
+text = "Quit"
+
+[node name="Label" type="Label" parent="." unique_id=557811066]
+layout_mode = 0
+offset_right = 459.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 51
+text = "LIMIT BREAKER"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1620439200]
+stream = ExtResource("3_h7a2f")
+autoplay = true
+
+[node name="credits" type="Button" parent="." unique_id=2044268520]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 65.0
+offset_top = -32.0
+offset_right = 195.0
+offset_bottom = -1.0
+grow_vertical = 0
+text = "Credits"
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
