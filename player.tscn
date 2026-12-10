@@ -1,6 +1,45 @@
 [gd_scene format=3 uid="uid://dydy08duw2lhf"]
 
 [ext_resource type="Script" uid="uid://b7hxr74rtdxc7" path="res://player.gd" id="1_b88wv"]
+[ext_resource type="Texture2D" uid="uid://df565m2nxyx2r" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-00.png" id="2_pgbbb"]
+[ext_resource type="Texture2D" uid="uid://ce4wdry82qupv" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-01.png" id="3_331ug"]
+[ext_resource type="Texture2D" uid="uid://cf14u7ykmxow7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-02.png" id="4_ny14h"]
+[ext_resource type="Texture2D" uid="uid://26rmtc23mpi8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-00.png" id="5_ibah8"]
+[ext_resource type="Texture2D" uid="uid://d351wjxaipxpf" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-01.png" id="6_3iwfv"]
+[ext_resource type="Texture2D" uid="uid://b54psw3hks3lk" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack2-02.png" id="6_j5n4i"]
+[ext_resource type="Texture2D" uid="uid://bn5uqmf00lcgw" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack3-02.png" id="7_634y6"]
+[ext_resource type="Texture2D" uid="uid://byxiqp4grx1uy" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-02.png" id="7_qwsg1"]
+[ext_resource type="Texture2D" uid="uid://uun1bc3rknr8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-03.png" id="8_1xqrm"]
+[ext_resource type="Texture2D" uid="uid://cs4nwrlh3u5lv" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack3-03.png" id="8_efrwb"]
+[ext_resource type="Texture2D" uid="uid://cabxgxmmqk8wq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack1-04.png" id="9_bfour"]
+[ext_resource type="Texture2D" uid="uid://0axxx40gkaex" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack3-04.png" id="9_hiqhm"]
+[ext_resource type="Texture2D" uid="uid://bgopipyw6gpd8" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-00.png" id="10_8gr2b"]
+[ext_resource type="Texture2D" uid="uid://cs280yojutubq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack3-05.png" id="10_tkwlq"]
+[ext_resource type="Texture2D" uid="uid://puji4d4rwx3m" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-01.png" id="11_vl8ci"]
+[ext_resource type="Texture2D" uid="uid://db7i7hg5fymdg" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-02.png" id="12_ieltc"]
+[ext_resource type="Texture2D" uid="uid://dey602mbhkdp5" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack1-03.png" id="13_fddr8"]
+[ext_resource type="Texture2D" uid="uid://dv6gjyvbrm6k7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-00.png" id="14_oybyf"]
+[ext_resource type="Texture2D" uid="uid://b6g5er8akpopl" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-01.png" id="15_ajfva"]
+[ext_resource type="Texture2D" uid="uid://d10os626mav2f" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-00.png" id="16_5ef02"]
+[ext_resource type="Texture2D" uid="uid://brmujfq4duqnh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-fall-01.png" id="17_pfmca"]
+[ext_resource type="Texture2D" uid="uid://djxq8ld7ruumb" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-00.png" id="18_76oay"]
+[ext_resource type="Texture2D" uid="uid://ftatewl5lvcr" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-01.png" id="19_b4uyv"]
+[ext_resource type="Texture2D" uid="uid://cm3uq8cy3fv18" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-attack2-00.png" id="19_hl5qd"]
+[ext_resource type="Texture2D" uid="uid://b4iyvrw27a0gm" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-02.png" id="20_tw8ou"]
+[ext_resource type="Texture2D" uid="uid://biupkadsxsias" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-cast-03.png" id="21_fddr8"]
+[ext_resource type="Texture2D" uid="uid://crlsk7nibhisj" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-2-03.png" id="21_ygbnx"]
+[ext_resource type="Texture2D" uid="uid://742lkx6y8c7u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-00.png" id="22_v2t6f"]
+[ext_resource type="Texture2D" uid="uid://b1fwqs3lm2v31" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-01.png" id="23_l3lcn"]
+[ext_resource type="Texture2D" uid="uid://bihg6so8rqe08" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-idle-00.png" id="23_oybyf"]
+[ext_resource type="Texture2D" uid="uid://blne7c8ax5obt" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-02.png" id="24_xry5e"]
+[ext_resource type="Texture2D" uid="uid://bg3wlseow38fq" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-jump-03.png" id="25_h6w8y"]
+[ext_resource type="Texture2D" uid="uid://hhia7uhhq4vx" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-loop-01.png" id="27_86rna"]
+[ext_resource type="Texture2D" uid="uid://dk0apr65uqhqo" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack3-rdy-00.png" id="28_xg1a7"]
+[ext_resource type="Texture2D" uid="uid://ye4wlcw3qq07" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack-3-end-00.png" id="29_ob4mi"]
+[ext_resource type="Texture2D" uid="uid://pfxvi62x5ywh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-02.png" id="30_ax26h"]
+[ext_resource type="Texture2D" uid="uid://c5qhlbwvtqy6u" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-03.png" id="31_kh4g0"]
+[ext_resource type="Texture2D" uid="uid://bauuplycwwxpu" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-04.png" id="32_mgmjd"]
+[ext_resource type="Texture2D" uid="uid://c8ctfmndevvmd" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-run-05.png" id="33_va2xi"]
 [ext_resource type="Script" uid="uid://bvu4t2pr8ug88" path="res://scrips/state_machine.gd" id="34_fkf2u"]
 [ext_resource type="Script" uid="uid://5m8l7fjfbr7k" path="res://scrips/moving_state.gd" id="35_pgbbb"]
 [ext_resource type="Script" uid="uid://dgfk4qas6ac6g" path="res://scrips/dashing_state.gd" id="35_s7jk6"]
@@ -8,7 +47,9 @@
 [ext_resource type="Script" uid="uid://ds6nxd3ocy6by" path="res://scrips/jumping_state.gd" id="37_m6nxt"]
 [ext_resource type="Script" uid="uid://bkb37bf802iig" path="res://scrips/falling_state.gd" id="38_ym00c"]
 [ext_resource type="Script" uid="uid://dyniry3h0lmtr" path="res://scrips/walljumping_state.gd" id="40_331ug"]
+[ext_resource type="Texture2D" uid="uid://8i5saxbbvsqh" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-crnr-clmb-01.png" id="41_ajfva"]
 [ext_resource type="Script" uid="uid://bwjrae6qn5j1y" path="res://scrips/attacking_state.gd" id="41_ny14h"]
+[ext_resource type="Texture2D" uid="uid://7pmyfsvx0dh7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-crnr-clmb-00.png" id="42_5ef02"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(27, 53)
@@ -27,13 +68,16 @@ _data = {
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("13_fddr8")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("2_pgbbb")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("3_331ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ny14h")
 }],
 "loop": 0,
 "name": &"air up",
@@ -41,81 +85,87 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("6_j5n4i")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("7_634y6")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("8_efrwb")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("9_hiqhm")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("10_tkwlq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("10_8gr2b")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("11_vl8ci")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("12_ieltc")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("13_fddr8")
 }],
 "loop": 1,
 "name": &"attack air",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
-"texture": null
+"duration": 1.0,
+"texture": ExtResource("5_ibah8")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("6_3iwfv")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("7_qwsg1")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("8_1xqrm")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("9_bfour")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hl5qd")
 }],
 "loop": 0,
 "name": &"attack up",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 5.0,
-"texture": null
+"duration": 2.0,
+"texture": ExtResource("31_kh4g0")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("21_fddr8")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("30_ax26h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_oybyf")
 }],
 "loop": 0,
 "name": &"dash",
-"speed": 42.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("16_5ef02")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("17_pfmca")
 }],
 "loop": 1,
 "name": &"fall",
@@ -123,79 +173,96 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("18_76oay")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("19_b4uyv")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("20_tw8ou")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("21_ygbnx")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 5.6
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("22_v2t6f")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("23_l3lcn")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("24_xry5e")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("25_h6w8y")
 }],
 "loop": 0,
 "name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.3,
-"texture": null
+"duration": 0.8,
+"texture": ExtResource("4_ny14h")
 }, {
 "duration": 0.5,
-"texture": null
+"texture": ExtResource("27_86rna")
 }, {
-"duration": 0.7,
-"texture": null
+"duration": 0.6,
+"texture": ExtResource("28_xg1a7")
 }, {
-"duration": 1.4,
-"texture": null
+"duration": 1.0,
+"texture": ExtResource("29_ob4mi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fddr8")
 }],
 "loop": 0,
 "name": &"pogo",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("14_oybyf")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("15_ajfva")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("30_ax26h")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("31_kh4g0")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("32_mgmjd")
 }, {
 "duration": 1.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": null
+"texture": ExtResource("33_va2xi")
 }],
 "loop": 1,
 "name": &"run",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_ajfva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_5ef02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_h6w8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pfmca")
+}],
+"loop": 0,
+"name": &"wall jump",
 "speed": 5.0
 }]
 
@@ -233,7 +300,7 @@ material = SubResource("ShaderMaterial_epypp")
 position = Vector2(4.000029, 3.0000043)
 scale = Vector2(1.7218672, 2.0144346)
 sprite_frames = SubResource("SpriteFrames_kefrt")
-animation = &"attack"
+animation = &"air up"
 autoplay = "idle"
 metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 
