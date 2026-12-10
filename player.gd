@@ -4,13 +4,19 @@ signal health_changed(new_health: int)
 
 @onready var anim_player = $AnimationPlayer
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $LitAnimatedSprite2D
+@onready var shader_material 
 @export var dash_timer: Timer
 @export var dash_cooldown: Timer
 @onready var proximity_prompt_panel: Panel = $ProximityUi/ProximityPromptPanel
 @onready var label: Label = $ProximityUi/ProximityPromptPanel/Label
 @onready var camera: Camera2D = $Camera2D
 @onready var flip_pivot: Node2D = $FlipPivot
+@onready var parry_timer: Timer = $"parry timer"
+@onready var attack_hitbox: Area2D = $FlipPivot/AttackHitbox
 
+const SPRITE_TINT_SHADER = preload("uid://i1myi3gffali")
+const PARRY_TINT = Color(1, 1, 1)
+const DAMAGE_TINT = Color(10, 0, 0)
 
 var DASH_DURATION = 0.1 # overrides the wait time of DashTimer in the scene
 var SPEED = 300.0
@@ -21,8 +27,13 @@ var JUMP_VELOCITY = -400.0
 var health: int = 100
 var ignore_input: bool = false
 var current_interaction_type
-
+var can_parry: bool = true
+var is_parrying: bool = false
 var is_dashing = false
+var is_attacking: bool = false
+var attack_time: float = 0.2
+var attack_damage: float = 10
+var damage_time: float = 0.05
 
 var last_direction: float = 1.0 # 1 = facing right, -1 = facing left
 var gravity_enabled: bool = true
@@ -33,6 +44,7 @@ var walljump_lock_left: float = 0.0
 
 
 func _ready() -> void:
+	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
 
@@ -105,14 +117,21 @@ func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
 
 func take_damage(damage: int):
-	health = maxi(health - damage, 0)
-	health_changed.emit(health)
-	print("taken damage, health: " + str(health))
+	if !is_parrying:
+		health = maxi(health - damage, 0)
+		health_changed.emit(health)
+		print("taken damage, health: " + str(health))
 
-	GlobalFunctions.shake_screen(camera, 2.0, 0.2)
-
-	if health <= 0:
-		die()
+		GlobalFunctions.shake_screen(camera, 2.0, 0.2)
+		if health <= 0:
+			die()
+			
+		lit_animated_sprite_2d.material.set_shader_parameter("enabled", true)
+		lit_animated_sprite_2d.material.set_shader_parameter("tint_color", DAMAGE_TINT)
+		await GlobalFunctions.wait(damage_time)
+		lit_animated_sprite_2d.material.set_shader_parameter("enabled", false)
+	else:
+		print("parried damage")
 
 func die():
 	pass
@@ -120,6 +139,12 @@ func die():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and is_in_area:
 		interact()
+	elif event.is_action_pressed("parry") and can_parry:
+		parry()
+	elif event.is_action_pressed("attack") and !is_attacking:
+		attack()
+	
+	
 
 func _on_player_hitbox_area_entered(area: Area2D) -> void:
 	# get_meta with a default value, so areas without this metadata don't throw an error
@@ -145,9 +170,52 @@ func _on_player_hitbox_area_exited(area: Area2D) -> void:
 		hide_proximity_prompt()
 		is_in_area = false
 		current_interaction_type = null
-
+		
+func attack():
+	is_attacking = true
+	attack_hitbox.monitoring = true
+	await lit_animated_sprite_2d.animation_finished
+	attack_hitbox.monitoring = false
+	is_attacking = false
+		
+func _on_attack_hitbox_area_entered(area: Area2D) -> void:
+	var target_node = area.get_parent().get_parent()
+	
+	#TODO: add all other enemy types later 
+	if target_node is Node2D:
+		match target_node.get_meta("enemy_type", ""):
+			"dummy":
+				deal_damage(attack_damage, target_node)
+			
+	
 func deal_damage(damage: int, target: Node):
-	print("dealth " + str(damage) + " to " + str(target))
+	if target.get_meta("health", ""):
+		var new_health = target.get_meta("health", "") - damage
+		var shader_mat: ShaderMaterial
+		target.set_meta("health", new_health)
+		for child in target.get_children():
+			if child is MeshInstance2D or child is MeshInstance2D or child is Sprite2D or child is AnimatedSprite2D:
+				print(child.name)
+				shader_mat = ShaderMaterial.new()
+				shader_mat.shader = SPRITE_TINT_SHADER
+				child.material = shader_mat
+				
+				shader_mat.set_shader_parameter("enabled", true)
+				shader_mat.set_shader_parameter("tint_color", DAMAGE_TINT)
+				await GlobalFunctions.wait(damage_time)
+				shader_mat.set_shader_parameter("enabled", false)
+				
+	print("dealt " + str(damage) + " damage to " + str(target))
+
+func parry():
+	is_parrying = true
+	parry_timer.start()
+	lit_animated_sprite_2d.material.set_shader_parameter("enabled", true)
+	lit_animated_sprite_2d.material.set_shader_parameter("tint_color", PARRY_TINT)
+	
+func _on_parry_timer_timeout() -> void:
+	is_parrying = false
+	lit_animated_sprite_2d.material.set_shader_parameter("enabled", false)
 
 func interact():
 	match current_interaction_type:

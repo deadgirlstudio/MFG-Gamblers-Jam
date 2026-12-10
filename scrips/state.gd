@@ -37,7 +37,7 @@ func handle_common_input(event: InputEvent) -> bool:
 		state_machine.change_state("attackingstate")
 
 	elif event.is_action_pressed("parry"):
-		state_machine.change_state("parrytimestate")
+		state_machine.change_state("parrystate")
 
 	elif event.is_action_pressed("interact"):
 		state_machine.change_state("interactingstate")

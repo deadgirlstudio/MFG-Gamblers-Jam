@@ -13,3 +13,6 @@ func handle_input(event: InputEvent):
 		state_machine.change_state("jumpingstate")
 	else:
 		handle_common_input(event)
+		
+	if event.is_action_pressed("parry"):
+		state_machine.change_state("parrystate")

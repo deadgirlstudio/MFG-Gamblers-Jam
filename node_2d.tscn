@@ -213,15 +213,19 @@ text = "Save nr1"
 
 [node name="Dummy" type="Node2D" parent="." unique_id=870754231]
 position = Vector2(0, 632)
+metadata/health = -9223372036854775808
+metadata/enemy_type = "dummy"
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Dummy" unique_id=1930060997]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Dummy" unique_id=332516724]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Dummy/CharacterBody2D" unique_id=1930060997]
 z_index = -1
 position = Vector2(0, -16)
 mesh = SubResource("CapsuleMesh_fjx07")
 
-[node name="DummyHitbox" type="Area2D" parent="Dummy" unique_id=764522397]
+[node name="DummyHitbox" type="Area2D" parent="Dummy/CharacterBody2D" unique_id=764522397]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/DummyHitbox" unique_id=1226441232]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/CharacterBody2D/DummyHitbox" unique_id=1226441232]
 position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_fjx07")
 
