@@ -199,7 +199,6 @@ func attack():
 	attack_hitbox.set_deferred("monitoring", false)
 	print(attack_hitbox.monitoring)
 	attack_hitbox.visible = false
-	is_attacking = false
 		
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	var target_node = area.get_parent().get_parent()

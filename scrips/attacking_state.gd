@@ -32,20 +32,19 @@ func enter():
 		lit_animated_sprite_2d.play("attack")
 		print(" attack")
 
+func exit():
+	player.is_attacking = false
+
 func handle_input(event: InputEvent):
-	if event.is_action_pressed("ui_accept"):
-		state_machine.change_state("jumpingstate")
+	handle_common_input(event)
 
-	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
-		state_machine.change_state("movingstate")
 
-	else:
-		handle_common_input(event)
 
 
 func _on_lit_animated_sprite_2d_animation_finished() -> void:
 	if state_machine.current_state != self:
 		return 
+
 	if player.is_on_floor():
 		state_machine.change_state("idlestate")
 	else:
