@@ -22,6 +22,7 @@ func physics_update(delta: float) -> void:
 func enter():
 	print("entered attacking state")
 	started_in_air = not player.is_on_floor()
+	player.attack()
 	
 	if player.is_on_floor() == false and Input.is_action_pressed("ui_down"):
 		lit_animated_sprite_2d.play("pogo")
