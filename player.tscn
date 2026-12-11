@@ -389,6 +389,10 @@ metadata/_custom_type_script = "uid://bwdwv3nxnfklb"
 [node name="DashCooldown" type="Timer" parent="." unique_id=2015190454]
 wait_time = 0.5
 
+[node name="ParryCooldown" type="Timer" parent="." unique_id=561544434]
+wait_time = 2.0
+one_shot = true
+
 [node name="DashTimer" type="Timer" parent="." unique_id=1757989432]
 wait_time = 0.3
 one_shot = true
@@ -443,6 +447,7 @@ shape = SubResource("RectangleShape2D_fjx07")
 [connection signal="timeout" from="parry timer" to="." method="_on_parry_timer_timeout"]
 [connection signal="timeout" from="parry timer" to="StateMachine/ParryState" method="_on_parry_timer_timeout"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
+[connection signal="timeout" from="ParryCooldown" to="." method="_on_parry_cooldown_timeout"]
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="DashTimer" to="StateMachine/DashingState" method="_on_dash_timer_timeout"]
 [connection signal="area_entered" from="FlipPivot/AttackHitbox" to="." method="_on_attack_hitbox_area_entered"]

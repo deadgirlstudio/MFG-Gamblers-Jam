@@ -7,6 +7,7 @@ signal health_changed(new_health: int)
 @onready var shader_material 
 @export var dash_timer: Timer
 @export var dash_cooldown: Timer
+@onready var parry_cooldown: Timer = $ParryCooldown
 @onready var proximity_prompt_panel: Panel = $ProximityUi/ProximityPromptPanel
 @onready var label: Label = $ProximityUi/ProximityPromptPanel/Label
 @onready var camera: Camera2D = $Camera2D
@@ -231,6 +232,8 @@ func deal_damage(damage: int, target: Node):
 
 func parry():
 	is_parrying = true
+	can_parry = false
+	parry_cooldown.start()
 	parry_timer.start()
 	lit_animated_sprite_2d.material.set_shader_parameter("enabled", true)
 	lit_animated_sprite_2d.material.set_shader_parameter("tint_color", PARRY_TINT)
@@ -253,3 +256,7 @@ func show_proximity_prompt(text: String):
 
 func hide_proximity_prompt():
 	proximity_prompt_panel.visible = false
+
+
+func _on_parry_cooldown_timeout() -> void:
+	can_parry = true
