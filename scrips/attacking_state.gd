@@ -4,6 +4,7 @@ class_name AttackingState
 
 @onready var player = self.get_parent().get_parent()
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $"../../LitAnimatedSprite2D"
+var started_in_air: bool = false
 
 # TODO: once the attack has its animation, set locks_auto_transitions = true in _ready()
 # and switch back yourself when the attack is done (see dashing_state.gd for how).
@@ -14,8 +15,14 @@ func _ready() -> void:
 	# so the state machine must not switch to idle/moving/falling in between
 	locks_auto_transitions = true
 	
+func physics_update(delta: float) -> void:
+	if started_in_air and player.is_on_floor():
+		state_machine.change_state("idlestate")
+
 func enter():
 	print("entered attacking state")
+	started_in_air = not player.is_on_floor()
+	
 	if player.is_on_floor() == false and Input.is_action_pressed("ui_down"):
 		lit_animated_sprite_2d.play("pogo")
 		print("pogo")
