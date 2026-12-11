@@ -187,13 +187,20 @@ func _on_player_hitbox_area_exited(area: Area2D) -> void:
 		
 func attack():
 	is_attacking = true
-	attack_hitbox.monitoring = true
-	await lit_animated_sprite_2d.animation_finished
-	attack_hitbox.monitoring = false
+	attack_hitbox.set_deferred("monitoring", true)
+	attack_hitbox.visible = true
+	print(attack_hitbox.monitoring)
+
+	await GlobalFunctions.wait(attack_time)
+	
+	attack_hitbox.set_deferred("monitoring", false)
+	print(attack_hitbox.monitoring)
+	attack_hitbox.visible = false
 	is_attacking = false
 		
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	var target_node = area.get_parent().get_parent()
+
 	
 	#TODO: add all other enemy types later 
 	if target_node is Node2D:
