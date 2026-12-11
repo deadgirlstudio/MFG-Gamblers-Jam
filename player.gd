@@ -72,7 +72,8 @@ func _physics_process(delta: float) -> void:
 
 	elif direction and !ignore_input:
 		velocity.x = direction * SPEED
-		face(direction)
+		if not is_attacking:
+			face(direction)
 
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
