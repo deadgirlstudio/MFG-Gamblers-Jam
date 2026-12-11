@@ -9,12 +9,8 @@ var enemystates : Dictionary = {} #establishes a dictionary or hash map
 
 func _ready():
 	for child in get_children(): #If we add a state as a child of this, its added to dictionary V
-		if initial_enemy_state: #connects to the export to help us define the starting state
-			initial_enemy_state.Enter() #checks to see if we have an initial state set up
-			current_enemy_state = initial_enemy_state #sets the current state to initial state when we start the game.
-	
 		if child is EnemyState:
-			enemystates[child.name.to_lower] = child
+			enemystates[child.name.to_lower()] = child
 			child.Transition.connect(on_child_transition)
 	
 	if initial_enemy_state: #connects to the export to help us define the starting state
@@ -28,7 +24,7 @@ func _process(delta):
 #change physics based on current state
 func _physics_process(delta):
 	if current_enemy_state:
-		current_enemy_state.Physics_update(delta)
+		current_enemy_state.Physics_Update(delta)
 
 
 func on_child_transition(state, new_state_name):
@@ -40,8 +36,8 @@ func on_child_transition(state, new_state_name):
 		return
 		
 	if current_enemy_state: #check if we have a current state already
-		current_enemy_state.exit() #leaves current state
+		current_enemy_state.Exit() #leaves current state
 	
-	new_state.enter()
+	new_state.Enter()
 	
 	current_enemy_state = new_state #sets the current state to whatever state were changing too.

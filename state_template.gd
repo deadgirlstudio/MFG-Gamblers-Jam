@@ -8,6 +8,10 @@ signal Transition
 func Enter():
 	pass
 
+#the effects of leaving the state
+func Exit():
+	pass
+
 #lasting effects of the state
 func Update(_delta: float):
 	pass

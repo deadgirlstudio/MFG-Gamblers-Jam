@@ -137,6 +137,8 @@ func take_damage(damage: int):
 		print("parried damage")
 
 func die():
+	if is_dead: # e.g. killbox and damage in the same frame
+		return
 	is_dead = true
 	ignore_input = true
 	state_machine.enabled = false

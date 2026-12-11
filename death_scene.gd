@@ -1,5 +1,5 @@
 extends Node2D
-@onready var label: Label = $Label
+@onready var label: Label = $Control/Panel/Label
 @onready var control: Control = $Control
 @onready var panel: Panel = $Control/Panel
 

@@ -243,7 +243,7 @@ metadata/hitbox_type = "killbox"
 position = Vector2(0, 1152)
 shape = SubResource("RectangleShape2D_4jper")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=75375500]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=75375500]
 stream = ExtResource("6_kdubu")
 autoplay = true
 bus = &"Music"
