@@ -154,10 +154,6 @@ func _input(event: InputEvent) -> void:
 			interact()
 		elif event.is_action_pressed("parry") and can_parry:
 			parry()
-		elif Input.is_action_just_pressed("attack") and !is_attacking:
-			attack()
-	
-	
 
 func _on_player_hitbox_area_entered(area: Area2D) -> void:
 	# get_meta with a default value, so areas without this metadata don't throw an error
