@@ -24,7 +24,7 @@ func _ready() -> void:
 		direction = Vector2.RIGHT
 	enemy_sprite.play("default")
 
-# _physics_process instead of _process, because move_and_slide() belongs to the physics step
+# move_and_slide() runs in the physics step
 func _physics_process(_delta: float) -> void:
 	if is_moving:
 		char_body.velocity = direction * SPEED

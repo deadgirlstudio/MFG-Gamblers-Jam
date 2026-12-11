@@ -67,7 +67,7 @@ func change_state(new_state_name: String):
 			push_warning("StateMachine: there is no state called '" + new_state_name + "'")
 		return
 
-	# already in this state: do nothing (before, exit() and enter() ran every frame)
+	# already in this state: nothing to do
 	if new_state == current_state:
 		return
 

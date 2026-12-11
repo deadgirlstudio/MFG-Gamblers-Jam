@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = 0
 
 	if is_dashing:
-		# last_direction instead of direction, so the dash also works without holding left/right
+		# uses last_direction, so the dash also works without holding left/right
 		velocity.x = last_direction * DASH_SPEED
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_wall_only():
@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 # Turns the sprite (and the attack hitbox) left or right and remembers the direction for the dash.
-# Works with analog sticks too (before, it only flipped at exactly -1 or 1).
+# Works with analog sticks too.
 func face(dir: float) -> void:
 	if dir < 0:
 		lit_animated_sprite_2d.flip_h = true

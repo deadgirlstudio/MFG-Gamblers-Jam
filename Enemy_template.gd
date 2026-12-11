@@ -10,7 +10,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# (removed the jump/left/right input from Godot's template here,
-	# otherwise the enemy moves along with the player's controls)
+	# no player input here, the enemy moves on its own
 
 	move_and_slide()
