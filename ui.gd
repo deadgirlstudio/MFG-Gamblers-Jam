@@ -3,35 +3,24 @@ extends Control
 @onready var player: CharacterBody2D = $"../Player"
 @onready var overdrive: Control = $CanvasLayer/PlayerUi/Overdrive
 
-var hovering: Control
-var is_hovering: bool = false
+func _input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_F):
+		select_overdrive()
 
 func _ready() -> void:
 	health_bar.value = player.health
 	# update the bar whenever the health changes
 	player.health_changed.connect(_on_player_health_changed)
-	for child in overdrive.get_children():
+	for child in overdrive:
 		if child is Control and !child.name == "Frame":
-			child.mouse_entered.connect(mouse_enter_overdrive.bind(child))
-			child.mouse_exited.connect(mouse_exit_overdrive.bind(child))
-			
+			child.mouse_entered.connect(hover_overdrive(child.name))
+
 func _on_player_health_changed(new_health: int) -> void:
 	health_bar.value = new_health
 	
-func mouse_enter_overdrive(selection: Control):
-	is_hovering = true
-	hovering = selection
+func hover_overdrive():
 	
-func mouse_exit_overdrive(selection: Control):
-	is_hovering = false
-	hovering = null
 
-func show_overdrive_menu():
-	overdrive.visible = true
+func select_overdrive(number: int):
 	
-func _input(event: InputEvent) -> void:
-	if Input.is_key_pressed(KEY_F):
-		show_overdrive_menu()
-		
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering:
-		print(hovering)
+			
