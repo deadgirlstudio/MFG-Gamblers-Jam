@@ -336,15 +336,21 @@ rotation = 3.1415927
 
 [node name="Moon" type="Sprite2D" parent="Camera2D/SkyPivot" unique_id=390863143]
 modulate = Color(0, 1, 1, 1)
+<<<<<<< Updated upstream
 position = Vector2(1, -313.445)
+=======
+position = Vector2(1, -520)
+>>>>>>> Stashed changes
 texture = ExtResource("2_ajfva")
-offset = Vector2(0, -200)
 
 [node name="Sun" type="Sprite2D" parent="Camera2D/SkyPivot" unique_id=2040783929]
 modulate = Color(1, 0, 1, 1)
+<<<<<<< Updated upstream
 position = Vector2(3, 521.555)
+=======
+position = Vector2(0, 521.555)
+>>>>>>> Stashed changes
 texture = ExtResource("2_ajfva")
-offset = Vector2(0, -200)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894846817]
 libraries/ = SubResource("AnimationLibrary_epypp")
