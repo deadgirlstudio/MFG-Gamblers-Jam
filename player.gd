@@ -204,21 +204,24 @@ func attack():
 	attack_hitbox.visible = false
 		
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
+	if not area.get_meta("hittable", false):
+		return
 	var target_node = area.get_parent().get_parent()
 
 	
-	#TODO: add all other enemy types later 
-	if target_node is Node2D:
-		match target_node.get_meta("enemy_type", ""):
-			"dummy":
-				deal_damage(attack_damage, target_node)
-			
+	match target_node.get_meta("enemy_type", ""):
+		"dummy", "walker":
+			deal_damage(attack_damage, target_node)
 	
+
 func deal_damage(damage: int, target: Node):
 	if target.has_meta("health"):
 		var new_health = target.get_meta("health", "") - damage
 		var shader_mat: ShaderMaterial
 		target.set_meta("health", new_health)
+		if new_health <= 0:
+			target.queue_free()
+			return
 		for child in target.get_child(0).get_children():
 			if child is MeshInstance2D or child is Sprite2D or child is AnimatedSprite2D:
 				shader_mat = ShaderMaterial.new()

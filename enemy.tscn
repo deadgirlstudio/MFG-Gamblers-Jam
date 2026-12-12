@@ -607,6 +607,8 @@ size = Vector2(4.38, 16)
 
 [node name="Enemy" type="Node2D" unique_id=75958573]
 script = ExtResource("1_4gyqm")
+metadata/enemy_type = "walker"
+metadata/health = 20
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1840991327]
 position = Vector2(0, -15.51001)
@@ -619,6 +621,7 @@ scale = Vector2(1.3, 1.5999981)
 [node name="EnemyHitbox" type="Area2D" parent="CharacterBody2D" unique_id=359041834]
 metadata/hitbox_type = "harmful"
 metadata/damage = 10
+metadata/hittable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/EnemyHitbox" unique_id=1679228783]
 position = Vector2(0, -8.329992)

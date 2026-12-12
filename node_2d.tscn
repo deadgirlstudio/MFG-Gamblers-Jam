@@ -236,6 +236,7 @@ position = Vector2(0, -16)
 mesh = SubResource("CapsuleMesh_fjx07")
 
 [node name="DummyHitbox" type="Area2D" parent="Dummy/CharacterBody2D" unique_id=764522397]
+metadata/hittable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/CharacterBody2D/DummyHitbox" unique_id=1226441232]
 position = Vector2(0, -16)
