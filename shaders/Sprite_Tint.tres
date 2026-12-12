@@ -10,8 +10,7 @@ uniform bool enabled = false;
 void fragment(){
 	if (enabled) {
 		vec4 front = texture(TEXTURE, UV);
-		COLOR = mix(front, vec4(tint_color, front.a), intensity);
+    	COLOR = mix(front, vec4(tint_color, front.a), intensity);
 	}
 
-}
-"
+}"
