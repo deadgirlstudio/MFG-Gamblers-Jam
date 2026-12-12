@@ -52,10 +52,12 @@ var walljump_lock_left: float = 0.0
 
 func _ready() -> void:
 	var checkpoint = GlobalFunctions.load_all()
-<<<<<<< Updated upstream
+	if !OVERCLOCK_STATES.is_empty():
+		OVERCLOCK_STATES_SLICES = 360 / OVERCLOCK_STATES.size()
 	if checkpoint.has("latest_checkpoint"):
 		print(checkpoint)
-=======
+		global_position = Vector2(checkpoint.get("latest_checkpoint"))
+	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	
 	if !OVERCLOCK_STATES.is_empty():
 		OVERCLOCK_STATES_SLICES = 360 / OVERCLOCK_STATES.size()
