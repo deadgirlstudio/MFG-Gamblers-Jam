@@ -136,8 +136,9 @@ func take_damage(damage: int):
 		print("taken damage, health: " + str(health))
 
 		GlobalFunctions.shake_screen(camera, 2.0, 0.2)
-		if health == 0 or health < 0:
+		if health <= 0:
 			die()
+			return
 			
 		lit_animated_sprite_2d.material.set_shader_parameter("enabled", true)
 		lit_animated_sprite_2d.material.set_shader_parameter("tint_color", DAMAGE_TINT)

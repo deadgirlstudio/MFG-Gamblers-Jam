@@ -39,7 +39,7 @@ func handle_common_input(event: InputEvent) -> bool:
 	elif event.is_action_pressed("parry") and player.can_parry:
 		state_machine.change_state("parrystate")  
 
-	elif event.is_action_pressed("interact"):
+	elif event.is_action_pressed("interact") and player.is_in_area:
 		state_machine.change_state("interactingstate")
 
 	else:
