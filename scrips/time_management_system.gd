@@ -12,9 +12,5 @@ func update_time() -> void:
 	print(time)
 	get_tree().set_group("sky", "rotation_degrees", time)
 
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_realtime_timer_timeout() -> void:
 	update_time()
