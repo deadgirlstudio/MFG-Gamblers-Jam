@@ -50,7 +50,7 @@ _data = {
 size = Vector2(0.5, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6vxt"]
-size = Vector2(580, 202)
+size = Vector2(1008, 202)
 
 [sub_resource type="BoxMesh" id="BoxMesh_q6vxt"]
 size = Vector3(44.76, 82.88, 1)
@@ -76,6 +76,9 @@ height = 59.72
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jper"]
 size = Vector2(2352, 192)
 
+[sub_resource type="Environment" id="Environment_d21ai"]
+ambient_light_energy = 0.0
+
 [node name="Main" type="Node2D" unique_id=152480747]
 script = ExtResource("1_0e48y")
 
@@ -96,19 +99,19 @@ libraries/ = SubResource("AnimationLibrary_kdubu")
 position = Vector2(0, -256)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Ground" unique_id=1311631998]
-position = Vector2(573.87933, 730.97766)
+position = Vector2(575.7748, 730.97766)
 rotation = -3.1415925
-scale = Vector2(1158.2761, 202.19635)
+scale = Vector2(2302.1045, 202.19635)
 mesh = SubResource("QuadMesh_5mpec")
 
 [node name="GroundCollisionShape" type="CollisionShape2D" parent="Ground" unique_id=1202696956]
-position = Vector2(574, 731)
+position = Vector2(504, 731)
 shape = SubResource("RectangleShape2D_q6vxt")
 
 [node name="GroundArea" type="Area2D" parent="Ground" unique_id=1964905373]
 
 [node name="GroundCollision" type="CollisionShape2D" parent="Ground/GroundArea" unique_id=649709032]
-position = Vector2(574, 731)
+position = Vector2(718, 731)
 shape = SubResource("RectangleShape2D_q6vxt")
 
 [node name="Ground3" type="StaticBody2D" parent="." unique_id=1435142917]
@@ -269,5 +272,10 @@ stream = ExtResource("6_kdubu")
 volume_db = -10.992
 autoplay = true
 bus = &"Music"
+
+[node name="Room" type="Node2D" parent="." unique_id=1976407001]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=703028566]
+environment = SubResource("Environment_d21ai")
 
 [connection signal="timeout" from="TimeManagementSystem/realtime_timer" to="TimeManagementSystem" method="_on_realtime_timer_timeout"]
