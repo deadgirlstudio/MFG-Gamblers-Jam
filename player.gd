@@ -58,18 +58,6 @@ func _ready() -> void:
 		print(checkpoint)
 		global_position = Vector2(checkpoint.get("latest_checkpoint"))
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
-	
-	if !OVERCLOCK_STATES.is_empty():
-		OVERCLOCK_STATES_SLICES = 360 / OVERCLOCK_STATES.size()
-	if checkpoint.has("latest_checkpoint"):
-		print(checkpoint)
-		
->>>>>>> Stashed changes
-	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
-	dash_timer.wait_time = DASH_DURATION
-	dash_cooldown.one_shot = true
-	
-
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
