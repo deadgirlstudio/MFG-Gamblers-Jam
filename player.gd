@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal health_changed(new_health: int)
+signal overdrive_changed(number: int)
 
 @onready var anim_player = $AnimationPlayer
 @onready var lit_animated_sprite_2d: AnimatedSprite2D = $LitAnimatedSprite2D
@@ -15,6 +16,7 @@ signal health_changed(new_health: int)
 @onready var parry_timer: Timer = $"parry timer"
 @onready var attack_hitbox: Area2D = $FlipPivot/AttackHitbox
 @onready var state_machine: StateMachine = $StateMachine
+@export var current_overdrive: int
 
 const SPRITE_TINT_SHADER = preload("uid://i1myi3gffali")
 const PARRY_TINT = Color(1, 1, 1)
@@ -52,14 +54,16 @@ var walljump_lock_left: float = 0.0
 
 func _ready() -> void:
 	var checkpoint = GlobalFunctions.load_all()
-	if !OVERCLOCK_STATES.is_empty():
-		OVERCLOCK_STATES_SLICES = 360 / OVERCLOCK_STATES.size()
 	if checkpoint.has("latest_checkpoint"):
 		print(checkpoint)
 		global_position = Vector2(checkpoint.get("latest_checkpoint"))
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
+<<<<<<< Updated upstream
+=======
+	overdrive_changed.connect(_overdrive_changed)
+>>>>>>> Stashed changes
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -269,3 +273,6 @@ func hide_proximity_prompt():
 
 func _on_parry_cooldown_timeout() -> void:
 	can_parry = true
+	
+func _overdrive_changed():
+	pass
