@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://xmao6ug5rk17" path="res://assets/UI/OverdriveLayers/ Shape 1 copy.png" id="10_7vxoj"]
 [ext_resource type="Texture2D" uid="uid://eqeqp2w58xaf" path="res://assets/assets garage/stair_door.png" id="13_ei405"]
 [ext_resource type="Texture2D" uid="uid://btninfs4vsygv" path="res://assets/assets garage/stair_door_open.png" id="14_e8dv2"]
+[ext_resource type="Texture2D" uid="uid://ltps11qjpgqb" path="res://assets/assets garage/garage tiles.png" id="14_k73cj"]
 [ext_resource type="Texture2D" uid="uid://5m7osg4aj81u" path="res://assets/assets garage/dark_glass_door.png" id="15_2nhjh"]
 [ext_resource type="Texture2D" uid="uid://crkh8umi7w1j3" path="res://assets/assets garage/red_car.png" id="16_bjha6"]
 [ext_resource type="Texture2D" uid="uid://cqj63bac3fiwn" path="res://assets/assets garage/grey_car.png" id="17_gt76g"]
@@ -68,16 +69,6 @@ size = Vector3(44.76, 82.88, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yced0"]
 size = Vector2(64, 136)
 
-<<<<<<< Updated upstream
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4d7sh"]
-
-[sub_resource type="TileSet" id="TileSet_d21ai"]
-sources/0 = SubResource("TileSetAtlasSource_4d7sh")
-
-=======
->>>>>>> Stashed changes
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fjx07"]
 radius = 15.347
 height = 58.642
@@ -97,7 +88,9 @@ texture_region_size = Vector2i(262, 446)
 0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rj586"]
-texture_region_size = Vector2i(32, 34)
+texture = ExtResource("14_k73cj")
+margins = Vector2i(1, 0)
+texture_region_size = Vector2i(30, 32)
 use_texture_padding = false
 0:0/0 = 0
 1:0/0 = 0
@@ -128,7 +121,6 @@ use_texture_padding = false
 1:5/0 = 0
 2:5/0 = 0
 3:5/0 = 0
-4:5/0 = 0
 0:6/0 = 0
 1:6/0 = 0
 2:6/0 = 0
@@ -2456,14 +2448,6 @@ metadata/hitbox_type = "interaction"
 [node name="Player" parent="." unique_id=1140276584 groups=["save"] instance=ExtResource("2_0e48y")]
 position = Vector2(576, 328)
 
-<<<<<<< Updated upstream
-[node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=824965327]
-material = SubResource("ShaderMaterial_q6r6c")
-tile_set = SubResource("TileSet_d21ai")
-metadata/_custom_type_script = "uid://cekuun21ika3v"
-
-=======
->>>>>>> Stashed changes
 [node name="SoundHandler" type="Node2D" parent="." unique_id=233120845]
 
 [node name="Enemy" parent="." unique_id=75958573 instance=ExtResource("3_0hol4")]
@@ -2494,6 +2478,7 @@ value = 100.0
 show_percentage = false
 
 [node name="Overdrive" type="Control" parent="Ui/CanvasLayer/PlayerUi" unique_id=1693471608]
+visible = false
 anchors_preset = 0
 offset_left = 520.0
 offset_top = 294.0
