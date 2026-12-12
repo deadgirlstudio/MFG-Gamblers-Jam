@@ -24,6 +24,7 @@ const DAMAGE_TINT = Color(10, 0, 0)
 var DASH_DURATION = 0.1 # overrides the wait time of DashTimer in the scene
 var SPEED = 300.0
 var OVERCLOCK_STATES = []
+var OVERCLOCK_STATES_SLICES: int
 var DASH_SPEED = 900.0
 var WALLJUMP_PUSHBACK = 400.0
 var WALLJUMP_LOCK_TIME = 0.15 # how long you can't steer after a walljump, so the pushback is actually felt
@@ -51,8 +52,17 @@ var walljump_lock_left: float = 0.0
 
 func _ready() -> void:
 	var checkpoint = GlobalFunctions.load_all()
+<<<<<<< Updated upstream
 	if checkpoint.has("latest_checkpoint"):
 		print(checkpoint)
+=======
+	
+	if !OVERCLOCK_STATES.is_empty():
+		OVERCLOCK_STATES_SLICES = 360 / OVERCLOCK_STATES.size()
+	if checkpoint.has("latest_checkpoint"):
+		print(checkpoint)
+		
+>>>>>>> Stashed changes
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
@@ -152,7 +162,8 @@ func die():
 	state_machine.enabled = false
 	get_tree().change_scene_to_file("res://death_scene.tscn")
 	
-	
+func draw_ui():
+	pass
 
 func _input(event: InputEvent) -> void:
 	if !ignore_input:

@@ -198,6 +198,11 @@ offset_bottom = 35.0
 value = 100.0
 show_percentage = false
 
+[node name="Overdrive" type="Control" parent="Ui/CanvasLayer/PlayerUi" unique_id=1693471608]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="SaveUi" type="Control" parent="Ui/CanvasLayer" unique_id=884414904]
 visible = false
 layout_mode = 3
