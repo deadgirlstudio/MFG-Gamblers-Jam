@@ -52,6 +52,7 @@
 [ext_resource type="Script" uid="uid://bwjrae6qn5j1y" path="res://scrips/attacking_state.gd" id="41_ny14h"]
 [ext_resource type="Texture2D" uid="uid://7pmyfsvx0dh7" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-crnr-clmb-00.png" id="42_5ef02"]
 [ext_resource type="Script" uid="uid://bwdwv3nxnfklb" path="res://scrips/parry_state.gd" id="50_fddr8"]
+[ext_resource type="Script" uid="uid://ewebt2i73gk0" path="res://scrips/interacting_state.gd" id="52_ajfva"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(27, 53)
@@ -399,6 +400,9 @@ metadata/_custom_type_script = "uid://bwjrae6qn5j1y"
 [node name="ParryState" type="Node" parent="StateMachine" unique_id=989281690]
 script = ExtResource("50_fddr8")
 metadata/_custom_type_script = "uid://bwdwv3nxnfklb"
+
+[node name="InteractingState" type="Node" parent="StateMachine" unique_id=848877367]
+script = ExtResource("52_ajfva")
 
 [node name="DashCooldown" type="Timer" parent="." unique_id=2015190454]
 wait_time = 0.5
