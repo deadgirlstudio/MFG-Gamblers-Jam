@@ -89,12 +89,8 @@ texture_region_size = Vector2i(262, 446)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rj586"]
 texture = ExtResource("14_k73cj")
-<<<<<<< Updated upstream
 margins = Vector2i(1, 0)
 texture_region_size = Vector2i(30, 32)
-=======
-texture_region_size = Vector2i(212, 223)
->>>>>>> Stashed changes
 use_texture_padding = false
 0:0/0 = 0
 1:0/0 = 0
@@ -2350,11 +2346,7 @@ texture_region_size = Vector2i(690, 239)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4d7sh"]
-<<<<<<< Updated upstream
 tile_size = Vector2i(32, 32)
-=======
-tile_size = Vector2i(212, 223)
->>>>>>> Stashed changes
 sources/1 = SubResource("TileSetAtlasSource_rj586")
 sources/0 = SubResource("TileSetAtlasSource_1fr6y")
 sources/2 = SubResource("TileSetAtlasSource_2hxjc")
@@ -2486,7 +2478,6 @@ value = 100.0
 show_percentage = false
 
 [node name="Overdrive" type="Control" parent="Ui/CanvasLayer/PlayerUi" unique_id=1693471608]
-<<<<<<< Updated upstream
 visible = false
 anchors_preset = 0
 offset_left = 520.0
@@ -2499,28 +2490,6 @@ scale = Vector2(0.1, 0.1)
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-=======
-anchors_preset = 0
-offset_left = 472.0
-offset_top = 264.0
-offset_right = 512.0
-offset_bottom = 304.0
-scale = Vector2(0.2, 0.2)
-
-[node name="3" type="Control" parent="Ui/CanvasLayer/PlayerUi/Overdrive" unique_id=679800263]
-z_index = 2
-layout_mode = 1
-anchor_top = -0.45
-anchor_right = 14.0
-anchor_bottom = 18.05
-offset_top = 277.99985
-offset_right = -40.0
-offset_bottom = 57.999878
-grow_vertical = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -260)
-mouse_default_cursor_shape = 2
->>>>>>> Stashed changes
 
 [node name="3" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/3" unique_id=1309754957]
 position = Vector2(260.0005, 520.00024)
@@ -2528,75 +2497,36 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("6_flf07")
 
 [node name="4" type="Control" parent="Ui/CanvasLayer/PlayerUi/Overdrive" unique_id=794167139]
-<<<<<<< Updated upstream
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="4" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/4" unique_id=1516705302]
 position = Vector2(780.0005, 520.00024)
-=======
-z_index = 2
-anchors_preset = 0
-offset_left = 540.0
-offset_top = 260.0
-offset_right = 1040.0
-offset_bottom = 770.0
-
-[node name="4" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/4" unique_id=1516705302]
-position = Vector2(240, 250)
->>>>>>> Stashed changes
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("7_k73cj")
 
 [node name="1" type="Control" parent="Ui/CanvasLayer/PlayerUi/Overdrive" unique_id=1182202980]
-<<<<<<< Updated upstream
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="1" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/1" unique_id=490653782]
 position = Vector2(263.94092, 0)
-=======
-z_index = 2
-anchors_preset = 0
-offset_top = -250.00002
-offset_right = 520.0
-offset_bottom = 249.99998
-
-[node name="1" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/1" unique_id=490653782]
-position = Vector2(269.99988, 250)
->>>>>>> Stashed changes
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("8_rjqkl")
 
 [node name="2" type="Control" parent="Ui/CanvasLayer/PlayerUi/Overdrive" unique_id=1971083123]
-<<<<<<< Updated upstream
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="2" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/2" unique_id=401952771]
 position = Vector2(780.0005, 0.00024414063)
-=======
-z_index = 2
-anchors_preset = 0
-offset_left = 539.99994
-offset_top = -250.0
-offset_right = 1050.0
-offset_bottom = 260.0
-
-[node name="2" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive/2" unique_id=401952771]
-position = Vector2(249.99988, 239.99994)
->>>>>>> Stashed changes
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("9_fs4d3")
 
 [node name="Frame" type="Sprite2D" parent="Ui/CanvasLayer/PlayerUi/Overdrive" unique_id=802936452]
-<<<<<<< Updated upstream
-=======
-z_index = 2
->>>>>>> Stashed changes
 position = Vector2(528, 256)
 texture = ExtResource("10_7vxoj")
 
@@ -2667,16 +2597,6 @@ bus = &"Music"
 
 [node name="LitTileMapLayer" type="TileMapLayer" parent="." unique_id=457730474]
 material = SubResource("ShaderMaterial_d21ai")
-<<<<<<< Updated upstream
-=======
-scale = Vector2(0.14, 0.14)
-tile_set = SubResource("TileSet_4d7sh")
-metadata/_custom_type_script = "uid://cekuun21ika3v"
-
-[node name="LitTileMapLayer2" type="TileMapLayer" parent="." unique_id=2143418111]
-material = SubResource("ShaderMaterial_d21ai")
-scale = Vector2(0.14, 0.14)
->>>>>>> Stashed changes
 tile_set = SubResource("TileSet_4d7sh")
 metadata/_custom_type_script = "uid://cekuun21ika3v"
 
