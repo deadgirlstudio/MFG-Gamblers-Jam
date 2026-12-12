@@ -20,8 +20,10 @@ const SPRITE_TINT_SHADER = preload("uid://i1myi3gffali")
 const PARRY_TINT = Color(1, 1, 1)
 const DAMAGE_TINT = Color(10, 0, 0)
 
+
 var DASH_DURATION = 0.1 # overrides the wait time of DashTimer in the scene
 var SPEED = 300.0
+var OVERCLOCK_STATES = []
 var DASH_SPEED = 900.0
 var WALLJUMP_PUSHBACK = 400.0
 var WALLJUMP_LOCK_TIME = 0.15 # how long you can't steer after a walljump, so the pushback is actually felt
@@ -48,9 +50,14 @@ var walljump_lock_left: float = 0.0
 
 
 func _ready() -> void:
+	var checkpoint = GlobalFunctions.load_all()
+	if checkpoint:
+		print(checkpoint)
+		global_position = Vector2(checkpoint.get("latest_checkpoint"))
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
+	
 
 
 func _physics_process(delta: float) -> void:
