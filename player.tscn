@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dydy08duw2lhf"]
 
 [ext_resource type="Script" uid="uid://b7hxr74rtdxc7" path="res://player.gd" id="1_b88wv"]
+[ext_resource type="Texture2D" uid="uid://d3lr2uas6ax8v" path="res://addons/dialogue_manager/assets/icon.svg" id="2_ajfva"]
 [ext_resource type="Shader" uid="uid://i1myi3gffali" path="res://shaders/Sprite_Tint.tres" id="2_oybyf"]
 [ext_resource type="Texture2D" uid="uid://df565m2nxyx2r" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-00.png" id="2_pgbbb"]
 [ext_resource type="Texture2D" uid="uid://ce4wdry82qupv" path="res://assets/test assets/Adventurer-1.5/Individual Sprites/adventurer-air-attack2-01.png" id="3_331ug"]
@@ -327,6 +328,19 @@ shape = SubResource("RectangleShape2D_0e48y")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2016505011]
 position = Vector2(-1, 0)
 position_smoothing_enabled = true
+
+[node name="SkyPivot" type="Node2D" parent="Camera2D" unique_id=1611475765 groups=["sky"]]
+
+[node name="Moon" type="Sprite2D" parent="Camera2D/SkyPivot" unique_id=390863143]
+modulate = Color(0, 1, 1, 1)
+texture = ExtResource("2_ajfva")
+offset = Vector2(0, -200)
+
+[node name="Sun" type="Sprite2D" parent="Camera2D/SkyPivot" unique_id=2040783929]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(0, 400)
+texture = ExtResource("2_ajfva")
+offset = Vector2(0, -200)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894846817]
 libraries/ = SubResource("AnimationLibrary_epypp")
