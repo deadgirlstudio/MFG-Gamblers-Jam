@@ -60,10 +60,7 @@ func _ready() -> void:
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
-<<<<<<< Updated upstream
-=======
 	overdrive_changed.connect(_overdrive_changed)
->>>>>>> Stashed changes
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
