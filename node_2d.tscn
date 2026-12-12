@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gorduk1ir7xy" path="res://enemy_template.tscn" id="5_kdubu"]
 [ext_resource type="Script" uid="uid://dy83ht05qa7aa" path="res://ui.gd" id="5_q6r6c"]
 [ext_resource type="AudioStream" uid="uid://bcs8wdgu07y3s" path="res://assets/test assets/Audio/level_full.ogg" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://bi70axctqysmf" path="res://scrips/time_management_system.gd" id="7_d21ai"]
 
 [sub_resource type="Animation" id="Animation_0hol4"]
 length = 0.001
@@ -72,6 +73,13 @@ size = Vector2(2352, 192)
 
 [node name="Main" type="Node2D" unique_id=152480747]
 script = ExtResource("1_0e48y")
+
+[node name="TimeManagementSystem" type="Node" parent="." unique_id=1172568749]
+script = ExtResource("7_d21ai")
+
+[node name="realtime_timer" type="Timer" parent="TimeManagementSystem" unique_id=1675142457]
+wait_time = 5.0
+autostart = true
 
 [node name="KayleBratwurst" type="Sprite2D" parent="." unique_id=1436122587]
 position = Vector2(401, 388)
@@ -247,3 +255,5 @@ shape = SubResource("RectangleShape2D_4jper")
 stream = ExtResource("6_kdubu")
 autoplay = true
 bus = &"Music"
+
+[connection signal="timeout" from="TimeManagementSystem/realtime_timer" to="TimeManagementSystem" method="_on_realtime_timer_timeout"]
