@@ -58,6 +58,8 @@ func _ready() -> void:
 		print(checkpoint)
 		global_position = Vector2(checkpoint.get("latest_checkpoint"))
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
+	dash_timer.wait_time = DASH_DURATION
+	dash_cooldown.one_shot = true
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
