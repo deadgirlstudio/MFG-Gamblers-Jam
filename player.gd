@@ -217,12 +217,12 @@ func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 			deal_damage(attack_damage, target_node)
 	
 
-func deal_damage(damage: int, target: Node):
+func deal_damage(damage: float, target: Node):
 	if target.has_meta("health"):
 		var new_health = target.get_meta("health", "") - damage
 		var shader_mat: ShaderMaterial
 		target.set_meta("health", new_health)
-		if new_health <= 0:
+		if new_health <= 0 and not target.get_meta("immortal", false):
 			target.queue_free()
 			return
 		for child in target.get_child(0).get_children():
