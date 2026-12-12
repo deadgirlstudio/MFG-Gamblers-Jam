@@ -13,7 +13,7 @@ func wait(seconds: float):
 func save_all(l_checkpoint: Node):
 	var checkpoint_position: Vector2 = l_checkpoint.global_position
 
-	var save_variables = {}
+	var save_variables = load_all()
 	# JSON can't store a Vector2 (it would turn into the text "(x, y)"), so x and y are stored separately
 	save_variables["latest_checkpoint"] = {"x": checkpoint_position.x, "y": checkpoint_position.y}
 

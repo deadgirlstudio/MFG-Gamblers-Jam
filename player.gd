@@ -51,9 +51,8 @@ var walljump_lock_left: float = 0.0
 
 func _ready() -> void:
 	var checkpoint = GlobalFunctions.load_all()
-	if checkpoint:
+	if checkpoint.has("latest_checkpoint"):
 		print(checkpoint)
-		global_position = Vector2(checkpoint.get("latest_checkpoint"))
 	shader_material = lit_animated_sprite_2d.material as ShaderMaterial
 	dash_timer.wait_time = DASH_DURATION
 	dash_cooldown.one_shot = true
@@ -85,7 +84,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	if Input.is_action_just_pressed("dash") and not is_dashing and can_dash:
+	if Input.is_action_just_pressed("dash") and not is_dashing and can_dash and not is_parrying:
 		dash_timer.start()
 		dash_cooldown.start()
 		is_dashing = true
