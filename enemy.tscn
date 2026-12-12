@@ -648,6 +648,4 @@ position = Vector2(5, 11.070007)
 shape = SubResource("RectangleShape2D_fjx07")
 
 [connection signal="area_exited" from="CharacterBody2D/GroundCheckerAreaL" to="." method="_on_ground_checker_area_l_area_exited"]
-[connection signal="area_exited" from="CharacterBody2D/GroundCheckerAreaL" to="." method="_on_ground_checker_area_area_exited"]
 [connection signal="area_exited" from="CharacterBody2D/GroundCheckerAreaR" to="." method="_on_ground_checker_area_r_area_exited"]
-[connection signal="area_exited" from="CharacterBody2D/GroundCheckerAreaR" to="." method="_on_ground_checker_area_area_exited"]
